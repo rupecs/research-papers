@@ -1,0 +1,903 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paper Atlas · NeurIPS 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbfaf6;color:#201f1b;font:16px/1.55 'Helvetica Neue',Arial,sans-serif}button,input{font:inherit;color:inherit}button,a{cursor:pointer}button{border:none;background:none;padding:0}a{color:inherit;text-decoration:none}header{border-bottom:1px solid #dddcd5}.wrap{width:min(1200px,90%);margin:auto}.bar,nav,.row,.search,.brand,.pill,.actions,.navlink{display:flex;align-items:center;gap:12px}.bar{height:80px;justify-content:space-between}.brand{font-weight:650;font-size:23px;letter-spacing:-1.1px;gap:9px}.brand svg{width:37px}nav{gap:28px;margin-right:auto;margin-left:44px}.navlink{font-size:14px;color:#686761;gap:6px;padding:9px 0}.navlink.active{color:#171712;box-shadow:inset 0 -2px}.search{border:1px solid #d9d8d0;padding:9px 12px;border-radius:10px;background:#fff;width:260px;gap:9px}.search input{background:none;width:100%;border:0;outline:none;font-size:14px}.search:focus-within{border-color:#604baa}kbd{font:13px monospace;border:1px solid #dddcd4;padding:0 6px;border-radius:4px;color:#777}.hero{position:relative;overflow:hidden;padding:49px 0 43px}.hero canvas{width:53%;height:100%;position:absolute;right:0;top:0;mask-image:linear-gradient(90deg,transparent,#000 28%,#000 86%,transparent)}h1,h2,h3,p{margin:0}h1,.serif{font:normal clamp(54px,6.5vw,92px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.062em}.hero p{font-size:17px;color:#615f58;margin-top:14px}.row{justify-content:space-between}.toolbar{margin-bottom:19px}h2{font-size:23px;font-weight:550;letter-spacing:-.85px}.switch{display:flex;gap:3px;background:#efeee8;padding:3px;border:1px solid #e6e5de;border-radius:10px}.switch button,.save{display:grid;place-items:center;width:37px;height:31px;border-radius:7px}.switch button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #16151320}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}.tile{background:var(--bg);border-radius:19px;display:flex;flex-direction:column;padding:21px 24px 23px;position:relative;transition:transform .22s;overflow:hidden}.tile:hover{transform:translateY(-4px)}.tile canvas{height:155px;width:100%;transition:transform .4s}.tile:hover canvas{transform:scale(1.06)}.tile h3{font-size:clamp(19px,1.8vw,25px);letter-spacing:-.045em;font-weight:550;line-height:1.17}.pill,.micro{font-size:13px;font-weight:500;gap:6px}.tile .row{position:absolute;inset:18px 20px auto;z-index:1}.arrow{display:grid;place-items:center;width:33px;height:33px;border:1px solid #1113;border-radius:50%}.tile:hover .arrow{background:#222;color:white}.tile .pill{padding:4px 11px;background:#ffffff80;border-radius:20px}.tile h3{margin-top:21px}.list{display:grid;gap:9px}.list .tile{flex-direction:row;align-items:center;padding:7px 18px;gap:25px}.list canvas{height:72px;width:130px}.list h3{margin:0}.list .row{position:static;order:3;margin-left:auto;gap:20px}.list .pill{white-space:nowrap}footer{margin-top:55px;border-top:1px solid #dddcd5;padding:22px 0 38px;font-size:13px;color:#65635c}.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin:27px 0}.banner{background:var(--bg);border-radius:20px;padding:32px 4%;display:flex;align-items:center;justify-content:space-between}.banner canvas{width:36%;height:165px}.banner h1, .page h1{font-size:clamp(41px,5vw,70px)}.banner h1{margin-top:12px}.micro{text-transform:uppercase;letter-spacing:1.35px;font:12px/1.5 ui-monospace,monospace;color:var(--ink)}.reader{max-width:920px;margin:36px auto}.intro h2{font:normal 34px/1.17 Georgia;letter-spacing:-1px}.intro p,.body p{margin:14px 0 24px;font-size:17px;line-height:1.72;color:#403f3b}.synthesis{padding:22px 25px;background:var(--bg);border-radius:15px;margin:28px 0 38px}.synthesis p{margin-bottom:0}.card{background:white;border:1px solid #dfded7;border-radius:16px;margin:14px 0;position:relative}.save{position:absolute;top:19px;right:18px;height:37px}.save:hover,.exp:hover,.back:hover{background:#efeee9}.preview{padding:25px 26px 0}.preview>.micro,.card h3{padding-right:39px}.card summary{cursor:pointer;list-style:none;padding:17px 26px 21px}.card summary:hover .more{text-decoration:underline;text-underline-offset:3px}summary::-webkit-details-marker{display:none}.card h3{font-size:21px;line-height:1.28;letter-spacing:-.55px;margin:8px 0}.org{color:#62615d;font-size:14px}.question{margin-top:15px}.more{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:14px}.more:after{content:'Authors, abstract & PDF'}details[open] .more:after{content:'Hide details'}details[open] .more svg{transform:rotate(180deg)}.body{padding:23px 26px;border-top:1px solid #eae9e3}.actions{flex-wrap:wrap}.actions a,.exp{border:1px solid #dddcd5;padding:9px 14px;border-radius:9px;font-size:14px}.actions a:first-child{background:#222;color:white}.actions a:hover{box-shadow:0 0 0 2px var(--ink)}.page{padding-top:42px}.empty{padding:40px 0}.empty a{text-decoration:underline}.demo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.demo section{padding:18px;background:white;border:1px solid #dddcd5;border-radius:13px}.demo code{display:block;font-size:15px;padding:7px 0;white-space:pre;color:var(--ink)}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}nav{margin-left:10px;gap:16px}.search{width:190px}.hero canvas{width:45%}.tile h3{font-size:22px}}
+@media(max-width:700px){.bar{flex-wrap:wrap;height:auto;padding:15px 0 0}.brand{font-size:20px}.brand svg{width:30px}.search{width:43%;padding:8px}.search input{min-width:0;font-size:16px}kbd{display:none}nav{order:3;width:100%;margin:0;gap:24px}.hero{padding:30px 0}.hero canvas{display:none}.hero p{font-size:15px}.grid{grid-template-columns:1fr;gap:13px}.tile canvas{height:138px}.list canvas,.list .arrow{display:none}.list .tile{padding:18px;gap:8px}.list h3{font-size:18px}.toolbar h2{font-size:20px}.banner{padding:25px}.banner canvas{display:none}.reader{margin:26px auto}.preview{padding:20px 20px 0}.preview>.micro{display:block;padding-right:30px}.card summary{padding:16px 20px 19px}.card h3{padding-right:24px;font-size:19px}.save{top:11px;right:8px}.body{padding:19px}.demo{grid-template-columns:1fr}.intro h2{font-size:28px}.exp{padding:7px 10px}footer.row{align-items:start;flex-direction:column}}
+.tile,.banner canvas,.banner>div,.step{min-width:0}.banner h1{overflow-wrap:anywhere}.card{overflow-wrap:anywhere}.tile canvas{max-width:100%}.hero canvas{pointer-events:none}
+.conn{width:100%;color:var(--ink);align-self:center;display:block}
+.explainer{margin:18px 0 0;background:var(--bg);padding:23px 20px;border-radius:15px;container-type:inline-size}
+.explainer figcaption b{display:block;font:normal 26px/1.16 Georgia,serif;letter-spacing:-.6px;margin:7px 0 20px;text-wrap:balance}
+.diagram{display:grid;align-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr) 25px) minmax(0,1fr)}
+.node{background:#fffc;border:1px solid #16151312;border-radius:11px;font-size:14px;line-height:1.45;padding:14px 12px 17px}
+.node strong{font-size:16px;letter-spacing:-.3px;line-height:1.25;display:block;margin:9px 0 6px}
+.node span{color:#454440;display:block}
+.node .mini{display:block;width:min(100%,130px);height:66px;margin:auto;color:var(--ink)}
+.diagram>.conn{width:80%;justify-self:center}
+:is(.merge,.compare) .diagram{grid-template-columns:minmax(0,1fr) 32px minmax(0,1.58fr) 32px minmax(0,1fr);align-items:center}
+.branch{width:100%;height:100%;align-self:stretch;color:var(--ink)}
+.branch:nth-last-child(2){transform:scaleX(-1)}
+.lanes{display:grid;grid-template-rows:1fr 1fr;gap:16px;position:relative}
+.lanes .node{display:flex;align-items:center;gap:12px}
+.lanes .mini{width:31%;flex-shrink:0}
+.lanes strong{margin-top:0}
+.feedback{position:relative;text-align:center;font-size:13px;font-weight:500;color:var(--ink);margin:auto}
+.feedback svg{display:block;margin:0 auto;width:78%;height:30px;overflow:visible}
+.feedback span{background:var(--bg);padding:2px 9px;display:inline-block;transform:translateY(-13px);margin-bottom:-12px;max-width:70%}
+.synthesis .micro{display:block;margin-bottom:9px}
+.synthesis p+p{margin-top:13px}
+.synthesis p{margin-bottom:0}
+@container (max-width:680px){
+ .explainer .diagram{display:flex;flex-direction:column;gap:7px;align-items:stretch}
+ .diagram .node{display:flex;gap:14px;align-items:center;padding:14px}
+ .diagram .mini{flex:0 0 23%;width:23%;margin:0}
+ .diagram .node strong{margin-top:0}
+ .diagram>.conn{transform:rotate(90deg);width:19px}
+ .diagram .branch{display:none}
+ .lanes{border-left:2px solid var(--ink);gap:8px;margin:6px 0 6px 9px;padding-left:11px;grid-template-rows:auto auto}
+ .lanes:after,.lanes:before{content:"";display:block;position:absolute;top:-1px;width:8px;border-top:2px solid var(--ink)}
+ .lanes:after{top:auto;bottom:-1px}
+ .feedback svg{display:none}
+ .feedback span{margin:12px 0 0;max-width:100%;transform:none}
+}
+@media(max-width:700px){
+ .explainer{padding:16px 12px}
+ .explainer figcaption b{font-size:23px}
+ .explainer .micro{letter-spacing:.5px;font-size:11px}
+}
+@container (max-width:320px){
+ .diagram .node{display:block;padding:12px}
+ .diagram .mini{width:96px;height:48px;margin:0 auto 10px}
+}
+.demo code{white-space:normal;font:15px/1.9 Arial,sans-serif;padding:14px 0}.demo code em{background:var(--bg);padding:3px;border-radius:4px;font-style:normal;font-weight:600}.demo section{display:flex;flex-direction:column}.demo code{flex:1}.diagram .node span{text-wrap:pretty}
+.jump,.retry,.summary a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500;text-align:left;display:inline}
+.jump:hover,.summary a:hover,.retry:hover{color:var(--ink)}
+.bridge{padding-top:16px;border-top:1px solid #0002}
+.card{scroll-margin:20px}.actions{margin:0 0 26px;gap:8px}.body .edition{font-size:14px}
+:focus-visible{outline:3px solid #493999;outline-offset:3px}
+input:focus-visible{outline:none}
+:root{color-scheme:light}
+.save[aria-pressed=true]{color:var(--ink)}
+.demo section,.summary{overflow-wrap:anywhere}
+@media(max-width:420px){.navlink{white-space:nowrap}nav{gap:14px;justify-content:space-between}.banner h1,.page h1{font-size:34px}.synthesis{padding:20px}.intro h2{font-size:26px}.brand{font-size:18px}.hero h1{font-size:47px}.demo{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.award,.award-link{display:inline-flex;align-items:center;gap:6px;font:600 13px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-transform:none;border-radius:20px;padding:4px 10px;background:#fff2ca;color:#714809;border:1px solid #ebd497}
+.award.runner{background:#eff1f5;color:#444e61;border-color:#d5dae3}
+.award-link{position:relative;margin-top:16px;font-size:14px;padding:7px 13px;gap:8px}
+.award-link:hover,.award:hover{border-color:currentColor}
+.award-link svg:last-child{margin-left:4px}
+.preview>.paper-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px 13px;padding-right:40px}
+.awards-intro{margin:14px 0 0;color:#615f58}
+.awards-intro a{text-decoration:underline;text-underline-offset:3px}
+</style>
+<header><div class="wrap bar"><a href="#topics" class="brand"><svg viewBox="0 0 40 40" id="logo"></svg>Paper Atlas</a><nav></nav><label class="search"><svg width="21" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search papers" aria-label="Search papers, authors, institutions and awards"><kbd>/</kbd></label></div></header>
+<main class="wrap"></main><footer class="wrap row"><span>Paper Atlas · Sydney collection · December 2026</span><a href="https://huggingface.co/datasets/ai-conferences/NeurIPS2026" target="_blank" rel="noopener">Abstract metadata</a><a href="https://neurips.cc/Downloads/2026" target="_blank" rel="noopener">NeurIPS programme</a></footer>
+<script>
+const papers=[{"id": 1, "title": "The Geometry of Noise: Why Diffusion Models Don't Need Noise Conditioning", "authors": "Mojtaba Sahraee-Ardakan; Mauricio Delbracio; Peyman Milanfar", "org": "Google Research (poster)", "summary": "Explains autonomous diffusion without explicit noise-level conditioning as a Riemannian gradient flow on a marginal energy landscape. The analysis identifies why a velocity parameterization can be more stable than noise prediction.", "keys": "diffusion, noise conditioning, Riemannian geometry, gradient flow, stability.", "url": "https://jalammar.github.io/neurips_2026/p/151751/", "official": "https://neurips.cc/virtual/2026/poster/151751", "alt": "", "q": "A denoiser usually gets a number telling it how noisy its input is. What lets it recover a clean sample when that number is missing? The authors ask why small prediction errors can grow under one training target and shrink under another.", "review": "YLJPbabQTH", "arxiv": "2602.18428"}, {"id": 2, "title": "From Next-Token to Next-Block: A Principled Adaptation Path for Diffusion LLMs", "authors": "Yuchuan Tian; Yuchen Liang; Shuo Zhang; Yingte Shu; Guangwen Yang; Wei He; Sibo Fang; Tianyu Guo; Kai Han; Chao Xu; Hanting Chen; Xinghao Chen; Yunhe Wang", "org": "Peking University (State Key Lab of General AI); Huawei Technologies", "summary": "Adapts pretrained autoregressive models into block diffusion language models using parallel training, auxiliary autoregressive guidance and a progressive block-size curriculum. The aim is to retain existing language knowledge while enabling parallel generation within blocks.", "keys": "block diffusion, autoregressive adaptation, parallel decoding, curriculum learning.", "url": "https://arxiv.org/abs/2512.06776", "official": "https://neurips.cc/virtual/2026/poster/152123", "alt": "", "q": "A pretrained language model has learned to predict one token at a time. Can it learn to fill several positions together without losing that knowledge? The authors ask whether gradually increasing the block size makes the transition easier.", "review": "VLjkAcK9fS", "arxiv": "2512.06776"}, {"id": 3, "title": "LoReC: Rethinking Large Language Models for Graph Data Analysis", "authors": "Hongyu Zhan; Qixin Wang; Yusen Tan; Haitao Yu; Jingbo Zhou; Shuai Chen; Jia Li; Xiao Tan; Jun Xia", "org": "HKUST (Guangzhou); Tongji University; Westlake University; Ant Group (poster)", "summary": "Investigates how language-model components handle graph information and designs Look, Remember and Contrast mechanisms to better integrate structural information into LLM graph analysis. It connects graph representations with attention and feed-forward processing.", "keys": "graph tokens, graph reasoning, attention, LLM architecture, graph representation.", "url": "https://arxiv.org/abs/2604.17897", "official": "https://neurips.cc/virtual/2026/poster/148974", "alt": "", "q": "An edge in a graph can connect two items far apart in a text prompt. Where does a language model store that relationship? The authors test whether separate mechanisms for inspecting, remembering and contrasting nodes improve structural reasoning.", "review": "tkSv8r2jE3", "arxiv": "2604.17897"}, {"id": 4, "title": "ELF: Embedded Language Flows", "authors": "Keya Hu; Linlu Qiu; Yiyang Lu; Hanhong Zhao; Tianhong Li; Yoon Kim; Jacob Andreas; Kaiming He", "org": "MIT (lead institution)", "summary": "Generates language using continuous-time flow matching in embedding space, mapping to discrete tokens at the end. It provides an alternative to discrete diffusion and autoregressive generation while permitting continuous diffusion guidance techniques.", "keys": "flow matching, continuous embeddings, diffusion language models, non-autoregressive generation.", "url": "https://arxiv.org/abs/2605.10938", "official": "https://neurips.cc/virtual/2026/poster/148278", "alt": "", "q": "Words are discrete, but their embeddings are continuous vectors. Could a generator move an entire sequence of vectors together and choose words only at the end? The authors ask whether this would let text generators use guidance techniques developed for continuous data.", "review": "z3I6Aj563f", "arxiv": "2605.10938"}, {"id": 5, "title": "Probabilistic Recursive Reasoning", "authors": "Junyeob Baek; Mingyu Jo; Minsu Kim; Mengye Ren; Yoshua Bengio; Sungjin Ahn", "org": "KAIST; NYU; collaborators (partial)", "summary": "GRAM models recursive reasoning as a stochastic latent trajectory rather than a single deterministic computation. This permits sampling alternative hypotheses and scaling reasoning through additional recursive computation.", "keys": "recursive reasoning, latent trajectories, variational inference, multi-hypothesis search.", "url": "https://jalammar.github.io/neurips_2026/p/151067/", "official": "https://neurips.cc/virtual/2026/poster/151067", "alt": "Generative Recursive Reasoning.", "q": "Repeatedly applying the same reasoning step can keep a model on one path. Can randomness inside that step help the model explore competing hypotheses? The researchers examine how much additional computation helps when each run can follow a different path.", "review": "dDjsb4dq8O", "arxiv": "2605.19376"}, {"id": 6, "title": "Next-Latent Prediction Transformers Learn Compact World Models", "authors": "Jayden Teoh; Manan Tomar; Kwangjun Ahn; Edward S. Hu; Tim Pearce; Pratyusha Sharma; Akshay Krishnamurthy; Riashat Islam; Alex Lamb; John Langford", "org": "Microsoft Research and collaborators (partial)", "summary": "Adds next-latent prediction to next-token training to encourage compact belief states and consistent internal transition dynamics. The auxiliary training objective does not require changing the Transformer inference architecture.", "keys": "NextLat, latent prediction, world models, belief states, self-supervision.", "url": "https://arxiv.org/abs/2511.05963", "official": "https://neurips.cc/virtual/2026/poster/155772", "alt": "", "q": "Predicting the next word can reward a model for local clues. Would predicting its next internal state also teach it how the world evolves? The study asks whether an extra training target can produce a compact world model without changing inference.", "review": "325YSKkc2n", "arxiv": "2511.05963"}, {"id": 7, "title": "Breaking the Exactness Barrier: Interleaved DeepSeek Sparse Attention for Efficient Long Context Reasoning", "authors": "Yifan Guo; Wei Cui", "org": "Microsoft Research", "summary": "Relaxes exact global top-K token retrieval in distributed sparse attention. Interleaved token placement and local selection reduce cross-device synchronization without retraining the model, while retaining important context.", "keys": "sparse attention, long context, distributed inference, top-K retrieval, GPU communication.", "url": "https://www.microsoft.com/en-us/research/publication/breaking-the-exactness-barrier-interleaved-deepseek-sparse-attention-for-efficient-long-context-reasoning/", "official": "https://neurips.cc/virtual/2026/poster/154778", "alt": "", "q": "Finding the most relevant tokens across devices requires those devices to coordinate. Does every device need to agree on the exact global ranking? The authors test whether spreading nearby tokens across devices lets local selections preserve enough context.", "review": "B2d9y3Xf62", "arxiv": ""}, {"id": 8, "title": "UECO: A Unified Encoder for Neural Combinatorial Optimization with Iterative Edge-Node Reasoning", "authors": "Wenzheng Pan; Shuyi Yan; Nuoyan Chen; Yiyang Qu; Jiale Ma; Junchi Yan", "org": "Shanghai Jiao Tong University (lead institution)", "summary": "Alternates local edge updates with global node attention to jointly refine node and edge representations. The unified encoder is applied to multiple combinatorial optimization problems, including routing and graph optimization.", "keys": "graph Transformer, edge-node reasoning, combinatorial optimization, TSP, structural attention.", "url": "https://openreview.net/forum?id=M2lqt23VO7", "official": "https://neurips.cc/virtual/2026/poster/153347", "alt": "", "q": "A route depends on both the stops and the links between them. Can one encoder capture those dependencies across different optimization problems? UECO tests whether alternating local edge updates with attention across all nodes gives each decision enough context.", "review": "M2lqt23VO7", "arxiv": ""}, {"id": 9, "title": "Graph Mamba Operator: A Latent Simulator for Interacting Particle Systems", "authors": "Karn Tiwari; Niladri Dutta; Prathosh A P; N M Anoop Krishnan", "org": "Indian Institute of Science, Bangalore; Indian Institute of Technology Delhi", "summary": "GraMO combines graph interactions with state-space recurrence in latent space to model interacting physical systems over long horizons. It targets scalable prediction of coupled spatial and temporal dynamics.", "keys": "Mamba, state space models, graph simulation, latent dynamics, particle systems.", "url": "https://arxiv.org/abs/2606.09432", "official": "https://neurips.cc/virtual/2026/poster/153220", "alt": "", "q": "Each particle responds to nearby particles, and those interactions accumulate over time. How can a simulator predict many steps ahead without losing track of local forces? GraMO tests whether a recurrent hidden state can carry the history of graph interactions.", "review": "MtkmHOVENg", "arxiv": "2606.09432"}, {"id": 10, "title": "TRACE: Traversal-Robust Positional Encoding for Graph Serialization", "authors": "Krish Mody; Sridhar Radhakrishnan; Chandra N. Sekharan", "org": "Carnegie Mellon University; University of Oklahoma; Texas A&M University–Corpus Christi (poster)", "summary": "Combines tree-derived positional information with graph-derived cycle and ring encodings to reduce sensitivity to arbitrary traversal roots. It retains a standard sequence Transformer while improving graph representation stability.", "keys": "graph serialization, positional encoding, DFS, cycle encoding, graph invariance.", "url": "https://jalammar.github.io/neurips_2026/p/150855/", "official": "https://neurips.cc/virtual/2026/poster/150855", "alt": "Traversal-Invariant Positional Encoding for Serialized Graphs.", "q": "Reading a graph from a different starting node changes the sequence a Transformer sees. Can the model still recognize the same structure? TRACE tests whether tree positions and cycle information make its representation less sensitive to the starting point.", "review": "erlgJjFpeV", "arxiv": ""}, {"id": 11, "title": "HeterSEED: Semantics–Structure Decoupling for Heterogeneous Graph Learning under Heterophily", "authors": "Xinyi Li; Ming Li; Lu Bai; Lixin Cui; Feilong Cao; Ke Lv; Yunliang Jiang; Pietro Liò", "org": "Zhejiang Normal University; Beijing Normal University; Central University of Finance and Economics; University of Chinese Academy of Sciences; University of Cambridge", "summary": "Separates semantic and structural signals to learn on heterogeneous graphs whose adjacent nodes may differ in class or type. Its separate processing paths aim to reduce misleading aggregation across dissimilar neighbors.", "keys": "heterophily, heterogeneous graphs, semantic decoupling, metapaths, GNN.", "url": "https://arxiv.org/abs/2605.04594", "official": "https://neurips.cc/virtual/2026/poster/156084", "alt": "", "q": "Connected nodes can belong to different classes, so averaging their features can blur useful distinctions. Which information should pass between unlike neighbors? HeterSEED investigates whether separate processing of meaning and connectivity preserves both signals.", "review": "0Y7JZRL4xc", "arxiv": "2605.04594"}, {"id": 12, "title": "S&P: Towards Scalable and Powerful Graph Learning with Hierarchical Structural Acquisition", "authors": "Mingqi Yang; Zhaoyu Liu; Wenjie Feng", "org": "South China University of Technology · University of Science and Technology of China (indexed affiliations)", "summary": "Decomposes graph operators into intra-component and inter-component operations using a hierarchical structure. Fusion frame theory supports expressive spectral filtering while reducing the cost of global graph operations.", "keys": "hierarchical graphs, spectral filtering, fusion frames, scalability, graph operators.", "url": "https://jalammar.github.io/neurips_2026/p/152481/", "official": "https://neurips.cc/virtual/2026/poster/152481", "alt": "", "q": "A graph filter may need information from distant nodes, which makes large graphs expensive to process. Can a hierarchy capture that information at lower cost? The authors study how much expressive power survives when filtering takes place within and between components.", "review": "SlDtKO7Xq7", "arxiv": "", "evidence": "https://lacuna.tiptreesystems.com/work/s-p-towards-scalable-and-powerful-graph-learning"}, {"id": 13, "title": "Cross-order Consensus Graph Matching", "authors": "Yu Xie; Yiming Zhang; Xinyan Liang; Junqi Liu; Ming Li", "org": "Shanxi University; Zhejiang Normal University (poster)", "summary": "Couples node and edge assignments through line graphs and a cross-order consensus solver. The method aims to make local correspondences consistent with higher-order structural relationships.", "keys": "graph matching, line graphs, quadratic assignment, edge matching, consensus.", "url": "https://jalammar.github.io/neurips_2026/p/153663/", "official": "https://neurips.cc/virtual/2026/poster/153663", "alt": "", "q": "A plausible match between two nodes can contradict the matches between their edges. How can a solver reconcile those decisions? The authors turn edges into nodes of a second graph so both sets of matches can inform each other.", "review": "JfYnVbWGRN", "arxiv": ""}, {"id": 14, "title": "A Graph Foundation Model for Unified Clustering", "authors": "Renda Han; Xiaobao Wang; Longbiao Wang; Dayu Hu; Ronghao Fu; Di Jin", "org": "Tianjin University; Northeastern University; Jilin University (poster)", "summary": "GFM-UC converts node-level and graph-level tasks into a shared subgraph representation. Prototype-guided generation and distribution-aware adaptation enable unsupervised clustering transfer across domains.", "keys": "graph foundation models, subgraphs, clustering, domain generalization, adaptation.", "url": "https://openreview.net/forum?id=BuafzhL3jU", "official": "https://neurips.cc/virtual/2026/poster/154668", "alt": "", "q": "Clustering individual nodes and clustering entire graphs normally involve different units of comparison. Can one pretrained model handle both tasks without labels? The researchers test whether representing both units as subgraphs lets learned cluster prototypes transfer across domains.", "review": "BuafzhL3jU", "arxiv": ""}, {"id": 15, "title": "Hypergraph Representation Learning with Hyperlink Random Effects", "authors": "Zimeng Li; Shihao Wu; Gongjun Xu; Ji Zhu", "org": "Harvard University; University of California, Davis; University of Michigan", "summary": "Models higher-order interactions with low-rank node representations and random effects for hyperedges. It derives identifiability results and expectation-maximization algorithms for alternative random-effect distributions.", "keys": "hypergraphs, random effects, low rank, EM algorithm, identifiability.", "url": "https://arxiv.org/abs/2610.04640", "official": "https://neurips.cc/virtual/2026/poster/148313", "alt": "", "q": "A group interaction may reflect both its members and circumstances unique to that group. When can a model distinguish these effects from the observed connections alone? The authors study how to estimate node features alongside a random effect for each group.", "review": "ylbgDqHzRL", "arxiv": "2610.04640"}, {"id": 16, "title": "Learning Pseudo-Riemannian Manifolds for Heterophilic Graphs via Graph Signature", "authors": "Yun Young Choi; Asung Kil; Sun Woo Park; Minho Lee; Seokhwan Kim", "org": "SolverX · Max Planck Institute for Mathematics", "summary": "PRAT learns an indefinite metric guided by a spectral graph signature, allowing a common geometric framework to represent attraction and repulsion. It targets graphs for which positive-definite similarity assumptions are inadequate.", "keys": "pseudo-Riemannian geometry, heterophily, graph signature, indefinite metric.", "url": "https://jalammar.github.io/neurips_2026/p/149305/", "official": "https://neurips.cc/virtual/2026/poster/149305", "alt": "", "q": "An edge can convey a difference as readily as a similarity. Can a model learn a geometry that represents both attraction and repulsion? PRAT investigates whether the graph spectrum can guide the choice of distance measure.", "review": "rAJTKw8IvJ", "arxiv": "2611.06265", "evidence": "https://pure.mpg.de/rest/items/item_3740822_2/component/file_3740823/content"}, {"id": 17, "title": "Disentangling Homophilic and Heterophilic Patterns for Multi-Domain Graph Foundation Models", "authors": "Ziyan Wang; Ruiyi Fang; Jingyu Zhao; Zhimin Mei; Charles Ling; Boyu Wang", "org": "Western University; Vector Institute (poster)", "summary": "Uses soft edge weighting to separate homophilic and heterophilic contributions without discarding connections. Low-pass and high-pass backbones align the two structural patterns across domains.", "keys": "homophily, heterophily, graph foundation models, spectral filters, domain alignment.", "url": "https://jalammar.github.io/neurips_2026/p/155780/", "official": "https://neurips.cc/virtual/2026/poster/155780", "alt": "", "q": "A link may join similar nodes in one domain and very different nodes in another. Can one graph model transfer across both settings without dropping edges? The researchers explore how soft edge weights can route signals into filters for shared and contrasting features.", "review": "2w0Bbk6akp", "arxiv": ""}, {"id": 18, "title": "Spectral Reversal: Counteracting Singular Value Bias for Graph Prompting", "authors": "Hanxu Yang; Yuhuan Zhao; Xiaodong He; Zhao Kang", "org": "University of Electronic Science and Technology of China (poster)", "summary": "SRP reweights singular directions of a frozen graph encoder and augments its weak or null-space directions. The goal is parameter-efficient adaptation that does not over-rely on dominant spectral features.", "keys": "SVD, graph prompting, spectral bias, null space, parameter-efficient learning.", "url": "https://jalammar.github.io/neurips_2026/p/152228/", "official": "https://neurips.cc/virtual/2026/poster/152228", "alt": "", "q": "A frozen graph encoder emphasizes some feature directions while suppressing others. What if the new task depends on a direction the encoder barely uses? Spectral Reversal tests whether a small prompt can rebalance these directions and supply missing information.", "review": "UboyGh5Iah", "arxiv": "2609.32143"}, {"id": 19, "title": "Graph Learning from Label Proportions using Topology-Aware Pseudo Labeling and Aggregation", "authors": "Yufei Jin; Jiajun Shen; Yi He; Xingquan Zhu", "org": "William & Mary (at least one author; partial)", "summary": "Learns node representations when supervision is available only as aggregate class proportions. Topology-aware optimal transport produces soft pseudo-labels that are combined with proportion-level training signals.", "keys": "weak supervision, label proportions, optimal transport, pseudo-labels, graph learning.", "url": "https://jalammar.github.io/neurips_2026/p/156071/", "official": "https://neurips.cc/virtual/2026/poster/156071", "alt": "", "q": "Suppose we know the fraction of each class in a group but have no labels for individual nodes. Can graph connections help assign probabilities to those nodes? The researchers study whether optimal transport can reconcile local structure with the known class proportions.", "review": "0f6mA6p98z", "arxiv": ""}, {"id": 20, "title": "Heterogeneous Graph Federated Learning with Structure-Aware Data-Free Distillation", "authors": "Lili Guo; Qi Li; Ruoyu Wang; Chao Li; Shifei Ding", "org": "China University of Mining and Technology (author profiles, partial)", "summary": "Transfers knowledge among heterogeneous graph clients using structure-aware bidirectional distillation without sharing original graph data. It addresses differences in local graph structures and distributions.", "keys": "federated learning, heterogeneous graphs, data-free distillation, privacy, structure awareness.", "url": "https://jalammar.github.io/neurips_2026/p/148359/", "official": "https://neurips.cc/virtual/2026/poster/148359", "alt": "", "q": "Organizations may hold private graphs with very different patterns of connections. How can their models learn from one another without exchanging the original graphs? The paper studies whether two-way knowledge transfer can account for each client's local structure.", "review": "yTrxnbFQo7", "arxiv": "", "evidence": "https://lacuna.tiptreesystems.com/author/lili-guo"}, {"id": 21, "title": "Transductive Generalization for GNNs via Optimal Transport", "authors": "MoonJeong Park; Seungbeom Lee; Kyungmin Kim; Jaeseung Heo; Seunghyuk Cho; Shouheng Li; Sangdon Park; Dongwoo Kim", "org": "POSTECH (lead affiliation; partial)", "summary": "Develops an optimal-transport generalization bound for node classification when message passing creates dependencies between training and test nodes. The analysis links within-class concentration and between-class separation to generalization and motivates a geometry-aware regularizer.", "keys": "transductive learning, optimal transport, generalization bounds, feature geometry, GNN.", "url": "https://arxiv.org/abs/2603.09257", "official": "https://neurips.cc/virtual/2026/poster/149773", "alt": "", "q": "Training and test nodes on the same graph exchange information through message passing. How can we bound prediction error when those nodes are dependent? The authors investigate how tightly each class clusters and how far apart different classes lie.", "review": "nPn4mFZwlJ", "arxiv": "2603.09257"}, {"id": 22, "title": "SEAR: Sample Efficient Action Chunking Reinforcement Learning", "authors": "C. F. Maximilian Nagy; Onur Celik; Emiliyan Gospodinov; Florian Seligmann; Weiran Liao; Aryan Kaushik; Gerhard Neumann", "org": "Karlsruhe Institute of Technology, Autonomous Learning Robots; FZI Forschungszentrum Informatik", "summary": "Trains a causal Transformer critic to evaluate every prefix of an action chunk using multi-horizon Bellman targets. Short receding-horizon execution and random replanning combine long-horizon learning with responsiveness.", "keys": "action chunking, off-policy RL, multi-horizon critic, Bellman targets, receding horizon.", "url": "https://arxiv.org/abs/2603.01891", "official": "https://neurips.cc/virtual/2026/poster/151301", "alt": "", "q": "Planning several actions together can help an agent think ahead, but new observations may make the plan obsolete. Can an agent learn from the entire sequence while executing only its first few actions? SEAR tests a critic that scores every prefix so the agent can replan early.", "review": "bTE6KrCVKn", "arxiv": "2603.01891", "evidence": "https://arxiv.org/pdf/2603.01891"}, {"id": 23, "title": "Meta-Reinforcement Learning with Zero-Shot Reinforcement Learning", "authors": "Jake Grigsby; Siddhant Agarwal; Yu Lei; Leonidas Varveropoulos; Yuke Zhu", "org": "University of Texas at Austin", "summary": "MetaBFM combines supervised reward-following with reward-free learning. At deployment it balances exploration, environment identification and zero-shot reward adaptation in unfamiliar environments.", "keys": "meta-RL, zero-shot RL, behavior foundation model, exploration, adaptation.", "url": "https://jalammar.github.io/neurips_2026/p/154250/", "official": "https://neurips.cc/virtual/2026/poster/154250", "alt": "", "q": "An agent in an unfamiliar environment may need to discover both how actions work and what earns a reward. How should it divide its time between exploration and pursuing the goal? MetaBFM studies whether reward-free experience and supervised practice can prepare it for both decisions.", "review": "FAb595Jqbg", "arxiv": "2611.10553", "evidence": "https://arxiv.org/abs/2611.10553"}, {"id": 24, "title": "Reducing Credit Assignment Variance via Counterfactual Reasoning Paths", "authors": "Fei Ding; Yongkang Zhang; Youwei Wang; Zijian Zeng", "org": "Alibaba Group; Tsinghua University", "summary": "IBPO compares alternative reasoning trajectories and their repaired counterparts to derive more granular credit signals from sparse outcome rewards. It uses token or step alignment to improve assignment of learning signals without manually labeling every step.", "keys": "credit assignment, counterfactual reasoning, IBPO, reward shaping, RLVR.", "url": "https://arxiv.org/abs/2605.16302", "official": "https://neurips.cc/virtual/2026/poster/150771", "alt": "Reducing Pre-Normalization Centered-Advantage Variance Through Counterfactual Reasoning Paths.", "q": "A wrong final answer gives little indication of which reasoning step failed. Can comparing a failed solution with a repaired version isolate the decisive change? IBPO studies whether aligning tokens or steps makes credit assignment more consistent without manual annotations.", "review": "fUJHl1y866", "arxiv": "2605.16302"}, {"id": 25, "title": "Step-by-Step Optimization-like Reasoning in LLMs over Expanding Search Spaces", "authors": "Nicolás Astorga; Nabeel Seedat; Mihaela van der Schaar", "org": "University of Cambridge", "summary": "Introduces OPT*, a scalable suite of optimization-style tasks with explicit feasibility and evaluation functions. It studies whether reinforcement-trained LLMs learn stepwise search strategies that generalize to larger problem spaces.", "keys": "LLM reasoning, optimization, verifiable rewards, search, complexity generalization.", "url": "https://arxiv.org/abs/2606.05464", "official": "https://neurips.cc/virtual/2026/poster/153635", "alt": "Optimization-like Reasoning in LLMs over Expanding Search Spaces.", "q": "A model may solve small optimization puzzles by relying on patterns that disappear as the choices multiply. Does reinforcement learning teach a search strategy that scales to larger problems? OPT* separates the question of whether a solution is valid from how well it scores.", "review": "Juf7k3U9xW", "arxiv": "2606.05464", "evidence": "https://arxiv.org/pdf/2606.05464"}, {"id": 26, "title": "Beyond Outcome: Trajectory-Driven Prompt Optimization via Multi-Dimensional Rewards", "authors": "Zhixiang Liang; Yixiang Huang; Chenjing Cai; Hao Wu; Peihang Liu; Qi Liu; Qiqi Zhong; Jiuchong Gao; Jinghua Hao; Renqing He", "org": "Meituan; University of Chinese Academy of Sciences; Institute of Automation, Chinese Academy of Sciences; Peking University; UIBE", "summary": "ProPO learns to optimize prompts by rewarding intermediate improvements and consistency across a prompt-editing trajectory. Its multi-dimensional reward design supplements outcome-based GRPO signals.", "keys": "prompt optimization, GRPO, process rewards, trajectory reflection, reasoning.", "url": "https://jalammar.github.io/neurips_2026/p/150285/", "official": "https://neurips.cc/virtual/2026/poster/150285", "alt": "", "q": "Two editing sequences can reach the same final prompt even when one improves steadily and the other repeatedly regresses. Should both earn the same reward? ProPO tests whether credit for intermediate progress and consistency helps a model learn to edit prompts.", "review": "jJXfMK7Ifb", "arxiv": "", "evidence": "https://neurips.cc/media/neurips-2026/Slides/150285.pdf"}, {"id": 27, "title": "Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models", "authors": "Boxin Wang; Chankyu Lee; Nayeon Lee; Sheng-Chieh Lin; Wenliang Dai; Yang Chen; Yangyi Chen; Zhuolin Yang; Zihan Liu; Mohammad Shoeybi; Bryan Catanzaro; Wei Ping", "org": "NVIDIA", "summary": "Uses sequential domain-specific RL stages to develop general-purpose reasoning while retaining previous capabilities. It demonstrates how a comparatively compact student can attain strong coding and reasoning performance through staged post-training.", "keys": "cascaded RL, reasoning, reward design, continual post-training, alignment.", "url": "https://arxiv.org/abs/2512.13607", "official": "https://neurips.cc/virtual/2026/poster/155022", "alt": "", "q": "Training a reasoning model on one new skill can weaken skills it learned earlier. Can a compact model improve across several domains in sequence while retaining earlier gains? Nemotron-Cascade examines how coding and reasoning performance evolve through successive reinforcement learning stages.", "review": "96v36aMNTx", "arxiv": "2512.13607", "award": "Best Paper"}, {"id": 28, "title": "MemRL: Self-Evolving Agents via Runtime Reinforcement Learning on Episodic Memory", "authors": "Shengtao Zhang; Jiaqian Wang; Ruiwen Zhou; Junwei Liao; Yuchen Feng; Zhuo Li; Yujie Zheng; Weinan Zhang; Ying Wen; Zhiyu Li; Feiyu Xiong; Yutao Qi; Bo Tang; Muning Wen", "org": "Shanghai Jiao Tong University; Xidian University; National University of Singapore; Shanghai Innovation Institute; MemTensor; University of Science and Technology of China", "summary": "Separates fixed LLM reasoning from adaptable episodic memory. A two-stage retrieval procedure estimates experience utility from environmental feedback, enabling runtime improvement without updating model weights.", "keys": "agentic RL, non-parametric learning, episodic memory, value learning, continual adaptation.", "url": "https://arxiv.org/abs/2601.03192", "official": "https://neurips.cc/virtual/2026/poster/154245", "alt": "", "q": "A past experience can resemble the current task yet offer poor advice. Can an agent learn which memories actually help without changing its language model? MemRL investigates whether feedback from earlier decisions can guide a second selection step after similarity search.", "review": "FBlIaSaXnX", "arxiv": "2601.03192"}, {"id": 29, "title": "AgentBrew: Offline Tool-Use Agent Learning from Raw Real-World Trajectories", "authors": "Zhiyi Lyu; Yewen Li; Longtao Zheng; Shengtian Yang; Lang Feng; Lei Feng; Peng Jiang; Kun Gai; Qingpeng Cai; Bo An", "org": "Nanyang Technological University; Kuaishou; Southeast University (poster)", "summary": "Infers task instructions retrospectively from raw tool interaction outcomes and estimates action credits using pointwise mutual information. A weighted policy training objective learns from existing trajectories without iterative on-policy rollouts or task verifiers.", "keys": "offline agent learning, tool use, PMI, trajectory supervision, credit assignment.", "url": "https://arxiv.org/abs/2609.05837", "official": "https://neurips.cc/virtual/2026/poster/148366", "alt": "", "q": "Can an agent learn to use tools from logs that omit the user's original request? The final result offers clues to the intended task. The challenge is to tell which actions helped achieve it without replaying the task or asking a verifier.", "review": "yPSKli19Mm", "arxiv": "2609.05837"}, {"id": 30, "title": "Agent2World: Learning to Generate Symbolic World Models via Adaptive Multi-Agent Feedback", "authors": "Mengkang Hu; Bowei Xia; Yuran Wu; Ailing Yu; Yude Zou; Qiguang Chen; Shijian Wang; Jiarui Jin; Kexin Li; Wenxiang Jiao; Yuan Lu; Ping Luo", "org": "University of Hong Kong; Xiaohongshu; University of Electronic Science and Technology of China; Harbin Institute of Technology", "summary": "Coordinates researcher, developer and testing agents to generate executable Python or PDDL environments and repair them using unit and simulation tests. Verified development trajectories are then used for supervised fine-tuning.", "keys": "symbolic world models, PDDL, multi-agent feedback, simulation, synthetic trajectories.", "url": "https://arxiv.org/abs/2512.22336", "official": "https://neurips.cc/virtual/2026/poster/155447", "alt": "", "q": "Can a team of agents turn a description of a world into executable rules? A rule may pass a single test yet produce impossible behavior over several steps. The authors ask how testing and repair can train agents to build better simulations.", "review": "5YAV5SEvXG", "arxiv": "2512.22336"}, {"id": 31, "title": "Experience Makes Skillful: Enabling Generalizable Medical Agent Reasoning via Self-Evolving Skill Memory", "authors": "Haoran Sun; Wenjie Li; Yujie Zhang; Zekai Lin; Fanrui Zhang; Kaitao Chen; Xingqi He; Yichen Li; Mianxin Liu; Lei Liu; Yankai Jiang", "org": "Fudan University; Shanghai Artificial Intelligence Laboratory; University of Science and Technology of China; Huazhong University of Science and Technology", "summary": "SkeMex distills medical-agent experience into general, task-specific and action-level skills. A read-write-assess-govern loop estimates memory utility and manages useful or harmful entries without updating backbone weights.", "keys": "agent memory, procedural skills, medical reasoning, self-evolution, continual learning.", "url": "https://arxiv.org/abs/2606.09365", "official": "https://neurips.cc/virtual/2026/poster/150444", "alt": "", "q": "Which lessons from one medical case should an agent carry into the next? Some skills apply broadly, while others depend on a particular task or action. The challenge is to keep useful skills and retire harmful ones without retraining the model.", "review": "i09nlt9B6r", "arxiv": "2606.09365"}, {"id": 32, "title": "MOSAIC: Scaling Long-Horizon Language Agents via Multi-Scale Adaptive Inference Control", "authors": "Bowei He; Meng Ding; Weixu Zhang; Xunzhuo Liu; Huamin Chen; Xue Liu", "org": "MBZUAI; McGill University; University of Massachusetts Boston; AMD; Microsoft", "summary": "Organizes agent reasoning into strategic, tactical and operational timescales, each with distinct context and reasoning budgets. It adapts computational allocation to the needs of long-horizon tasks.", "keys": "hierarchical agents, long-horizon reasoning, adaptive inference, planning, context budgets.", "url": "https://www.microsoft.com/en-us/research/publication/mosaic-scaling-long-horizon-language-agents-via-multi-scale-adaptive-inference-control/", "official": "https://neurips.cc/virtual/2026/poster/152297", "alt": "", "q": "How much reasoning should a language agent spend on its overall plan versus its next action? A long task demands both a broad strategy and attention to local details. The study asks how to divide context and computation as those demands change.", "review": "U7oqLxPLgG", "arxiv": "", "evidence": "https://mbzuai.ac.ae/news-events/news/developing-ai-agents-know-when-think-harder"}, {"id": 33, "title": "Controllable User Simulation", "authors": "Guy Tennenholtz; Ofer Meshi; Amir Globerson; Uri Shalit; Jihwan Jeong; Craig Boutilier", "org": "Google Research; Tel Aviv University", "summary": "Formalizes user simulation as generation conditional on specified observable or latent targets. It analyzes challenges in controlling behavior and avoiding inappropriate access to future information when evaluating conversational agents.", "keys": "user simulation, counterfactual evaluation, controllability, dialogue, look-ahead bias.", "url": "https://research.google/pubs/controllable-user-simulation/", "official": "https://neurips.cc/virtual/2026/poster/148816", "alt": "", "q": "How can a simulated user exhibit a chosen behavior without knowing how the conversation ends? A designer may want to control an observable response or a hidden preference. The challenge is to meet that target using only information available at each turn.", "review": "uus8MMsekx", "arxiv": "2605.11519", "evidence": "https://arxiv.org/pdf/2605.11519"}, {"id": 34, "title": "The Shape of a Program: Path Signatures for Trace-to-Program Induction", "authors": "Mohamed Ghanem; Bernd Finkbeiner", "org": "CISPA Helmholtz Center for Information Security; Technical University of Munich", "summary": "Encodes execution trajectories as geometric paths using the rough-path signature transform and learns to recover programs that produce those traces. The representation captures ordered interactions and can expose redundant program behavior.", "keys": "path signatures, rough paths, program synthesis, trace embeddings, algorithmic interpretability.", "url": "https://arxiv.org/abs/2611.13005", "official": "https://neurips.cc/virtual/2026/poster/149565", "alt": "", "q": "Can a model reconstruct a program by watching what it does? The order of events matters because the same operations can interact in different ways. The authors investigate which patterns in an execution path reveal the program that produced it.", "review": "pAtl3nP8op", "arxiv": "2611.13005", "evidence": "https://arxiv.org/pdf/2611.13005"}, {"id": 35, "title": "Point Cloud Sequence Encoding for Material-conditioned Graph Network Simulators", "authors": "Philipp Dahlinger; Balázs Gyenes; Niklas Freymuth; Luca Geminiani; Tobias Würth; Johannes Mitsch; Nadja Klein; Luise Kärger; Gerhard Neumann", "org": "Karlsruhe Institute of Technology", "summary": "PEACH infers material context from sequences of observed point clouds and conditions graph-network simulators on that representation. It enables simulation of unseen materials without explicitly supplying their physical parameters.", "keys": "world models, point clouds, graph simulators, material inference, sim-to-real.", "url": "https://arxiv.org/abs/2605.20978", "official": "https://neurips.cc/virtual/2026/poster/153208", "alt": "", "q": "Can a simulator infer how an unfamiliar material behaves just by watching it move? A sequence of point clouds records deformation even when physical parameters are missing. The question is whether those observations provide enough context to predict future motion.", "review": "N1j3W5Bm2y", "arxiv": "2605.20978", "evidence": "https://arxiv.org/html/2605.20978v1"}, {"id": 36, "title": "Hyperagents", "authors": "Jenny Zhang; Bingchen Zhao; Wannan Yang; Jakob Foerster; Jeff Clune; Minqi Jiang; Sam Devlin; Tatiana Shavrina", "org": "University of British Columbia; Vector Institute; University of Edinburgh; New York University; Canada CIFAR AI Chair; FAIR at Meta; Meta Superintelligence Labs", "summary": "Combines a task-solving agent and its improvement agent in a self-modifiable program. The system can change both how it solves tasks and how it discovers improvements, enabling metacognitive self-modification.", "keys": "recursive self-improvement, meta-agents, self-modifying programs, open-ended learning.", "url": "https://arxiv.org/abs/2603.19461", "official": "https://neurips.cc/virtual/2026/poster/153670", "alt": "", "q": "Can an agent improve the way it finds improvements? A fixed editing strategy limits which changes an agent will try. The study asks what happens when the system can revise both its task solver and the code that edits it.", "review": "Jdp9fbYYbz", "arxiv": "2603.19461", "evidence": "https://arxiv.org/pdf/2603.19461"}, {"id": 37, "title": "Recursive Multi-Agent Systems", "authors": "Jiaru Zou; Rui Pan; Ruizhong Qiu; Pan Lu; Shizhe Diao; Jindong Jiang; Hanghang Tong; Tong Zhang; Markus J. Buehler; Jingrui He; James Zou", "org": "University of Illinois Urbana-Champaign; Stanford University; NVIDIA; MIT", "summary": "RecursiveMAS links heterogeneous agents in a shared latent computation loop using learned cross-agent communication. An inner-outer optimization scheme trains collaboration across recursive rounds and reduces dependence on textual messages.", "keys": "recursive computation, multi-agent systems, latent communication, co-optimization, efficiency.", "url": "https://arxiv.org/abs/2604.25917", "official": "https://neurips.cc/virtual/2026/poster/153292", "alt": "", "q": "Can different agents collaborate through internal representations instead of writing messages to each other? Each model may encode the same idea differently. The challenge is to learn a shared communication process that remains useful over repeated rounds.", "review": "ML0KFwGcPG", "arxiv": "2604.25917", "evidence": "https://arxiv.org/html/2604.25917v2"}, {"id": 38, "title": "PEIRA: Learning Predictive Encoders through Inter-View Regressor Alignment", "authors": "Michael Arbel; Basile Terver; Jean Ponce", "org": "Université Grenoble Alpes, Inria, CNRS, Grenoble INP, LJK, École normale supérieure–PSL and New York University", "summary": "Analyzes predictive self-supervised encoders through an optimal linear regressor between two views. Its explicit objective and regularization encourage canonical-correlation features and avoid stable trivial representations under the studied assumptions.", "keys": "JEPA, self-supervised learning, canonical correlation, representation collapse, predictive encoders.", "url": "https://arxiv.org/abs/2605.17671", "official": "https://neurips.cc/virtual/2026/poster/153191", "alt": "", "q": "What stops a predictive encoder from assigning every input the same representation? A constant output makes one view easy to predict from another but carries no useful distinctions. The study asks when a linear predictor and regularization favor informative shared features.", "review": "NASMgUDs9w", "arxiv": "2605.17671", "evidence": "https://arxiv.org/pdf/2605.17671"}, {"id": 39, "title": "Omni-Interactive Universal Embedder", "authors": "Wei-Yao Wang; Kazuya Tateishi; Shuyang Cui; Christian Simon; Takashi Shibuya; Shusuke Takahashi; Yuki Mitsufuji", "org": "Sony AI", "summary": "Learns instruction-conditioned embeddings for text, images, audio and video, including spatial or temporal regions of interest. It extracts and combines internal multimodal model representations to support diverse retrieval tasks.", "keys": "multimodal embeddings, instruction conditioning, contrastive learning, region retrieval, audio-video.", "url": "https://arxiv.org/abs/2608.27044", "official": "https://neurips.cc/virtual/2026/poster/155508", "alt": "", "q": "Can a single retrieval model represent just the part of a recording or image a user means? An instruction might refer to one region of a frame or a brief interval of audio. The challenge is to encode that selection in a form comparable across media.", "review": "54DQalLSzW", "arxiv": "2608.27044"}, {"id": 40, "title": "Boosting Graph Contrastive Learning via Manifold-Guided Representation Disentanglement", "authors": "Zhiqiang Li; Jianqing Liang; Jie Wang; Junbiao Cui; Zhiqiang Wang; Jiye Liang", "org": "Shanxi University; Southeast University; Taiyuan University of Science and Technology (poster)", "summary": "MGRD separates graph embeddings into view-shared and complementary subspaces. A graph-manifold prior, asymmetric consistency and decorrelation preserve useful differences while limiting dimensional collapse.", "keys": "graph contrastive learning, manifold priors, disentanglement, decorrelation, representation collapse.", "url": "https://jalammar.github.io/neurips_2026/p/151362/", "official": "https://neurips.cc/virtual/2026/poster/151362", "alt": "", "q": "What information disappears when two views of a graph are forced to agree? A feature visible in only one view can still matter for a later task. The authors ask how to retain those differences while learning what both views share.", "review": "b8H5INq4J6", "arxiv": ""}, {"id": 41, "title": "MIRAGE: Hierarchical MI-Surrogate Regulation for Graph Contrastive Learning", "authors": "Qi Teng; Xueer Wang", "org": "Affiliations unconfirmed", "summary": "Assigns different mutual-information surrogate targets to graph nodes according to their reliability rather than imposing uniform alignment. A structure-gated hypergraph path compensates for weak anchors when local structure is trustworthy.", "keys": "mutual information, contrastive learning, adaptive alignment, hypergraphs, self-supervision.", "url": "https://jalammar.github.io/neurips_2026/p/151455/", "official": "https://neurips.cc/virtual/2026/poster/151455", "alt": "", "q": "Should every node in two graph views be pushed toward the same degree of agreement? Some nodes give unreliable matches even when their neighborhoods remain informative. The question is when local structure can compensate for a weak match.", "review": "aXCNPugdA3", "arxiv": ""}, {"id": 42, "title": "Efficient Memory Crystallization for Graph Learning under Non-Stationary Distribution Shifts", "authors": "Yue Hou; Ruomei Liu; Yingke Su; Junran Wu; Ke Xu", "org": "Beihang University (poster)", "summary": "Compresses incoming graph-domain information into compact memory through a closed-form distribution-matching procedure. The training-free test-time framework targets continual adaptation under changing graph distributions.", "keys": "continual learning, distribution shift, memory compression, graph learning, test-time adaptation.", "url": "https://arxiv.org/abs/2610.02795", "official": "https://neurips.cc/virtual/2026/poster/149800", "alt": "", "q": "How can a graph model keep up with changing data without retraining at every shift? Keeping every past graph would make memory grow over time. The authors ask what a compact memory must preserve about each incoming distribution.", "review": "nG6LsRFiOk", "arxiv": "2610.02795"}, {"id": 43, "title": "DPLC: Dirichlet Process Guided Long-tail Clustering", "authors": "Letian Cui; Xulun Ye; Kun Zhou", "org": "Shenzhen University (poster; additional affiliation not confirmed)", "summary": "Discovers auxiliary clusters through a Dirichlet process mixture and corrects the rich-get-richer sampling bias using inverse propensity weights. Relational consistency preserves embedding geometry while improving rare-pattern discovery.", "keys": "Dirichlet process, long-tail clustering, Gibbs sampling, von Mises–Fisher, propensity weighting.", "url": "https://openreview.net/forum?id=FmLEIeg5hU", "official": "https://neurips.cc/virtual/2026/poster/154167", "alt": "", "q": "How can clustering uncover rare groups when large clusters attract more assignments? A handful of unusual samples may be absorbed by an established group. The study asks whether correcting that sampling bias can reveal rare patterns while preserving nearby relationships.", "review": "FmLEIeg5hU", "arxiv": ""}, {"id": 44, "title": "Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds", "authors": "N. Alex Cayco-Gajic; Arthur Pellegrino", "org": "École Normale Supérieure, PSL University", "summary": "Introduces Metric Similarity Analysis to compare intrinsic geometry of neural representations rather than only extrinsic distances or alignments. Applications include comparing learning regimes, nonlinear dynamics and diffusion models.", "keys": "Riemannian geometry, statistical manifolds, representation similarity, MSA, interpretability.", "url": "https://arxiv.org/abs/2603.28764", "official": "https://neurips.cc/virtual/2026/poster/150840", "alt": "", "q": "How can we tell whether two networks learned similar representations when their coordinates look different? Straight-line distances can miss relationships along a curved surface. The authors ask what comparing distances intrinsic to each representation reveals about the networks.", "review": "evbVz4WWXN", "arxiv": "2603.28764", "award": "Best Paper"}, {"id": 45, "title": "When Does LeJEPA Learn a World Model?", "authors": "David Klindt; Yann LeCun; Randall Balestriero", "org": "Cold Spring Harbor Laboratory; New York University; Brown University", "summary": "Studies when JEPA alignment with Gaussian regularization recovers underlying latent variables from nonlinear observations. It establishes linear identifiability for a restricted stationary additive-noise class and explores consequences for latent-space planning.", "keys": "LeJEPA, world models, identifiability, Gaussian latents, predictive self-supervision.", "url": "https://arxiv.org/abs/2605.26379", "official": "https://neurips.cc/virtual/2026/poster/152207", "alt": "", "q": "When does predicting one observation from another recover the hidden state of a world? Different underlying states can produce complicated observations. The study asks under which assumptions a regularized encoder can recover those states up to a linear transformation.", "review": "UmYyYHEj9P", "arxiv": "2605.26379"}, {"id": 46, "title": "LoRAcles: Self-Supervised Weight-Space Interpretability at Scale", "authors": "Celeste De Schamphelaere; Jan Bauer; Neel Nanda; Euan Ong", "org": "MATS; Ghent University; Gatsby Unit, UCL; Anthropic; one author listed no affiliation (poster)", "summary": "Learns to interpret model behavior from low-rank adaptation weights by using collections of LoRA deltas as self-supervised data. It examines structure in the weight changes to infer what behavior or concept was learned.", "keys": "weight-space interpretability, LoRA, SVD, model auditing, self-supervision.", "url": "https://jalammar.github.io/neurips_2026/p/154333/", "official": "https://neurips.cc/virtual/2026/poster/154333", "alt": "", "q": "Can we infer what a fine-tuned model learned by examining its weight changes? Low-rank adapters isolate a small set of changes for each task. The challenge is to discover recurring patterns across adapters that correspond to particular behaviors.", "review": "EOoc3j4hW8", "arxiv": ""}, {"id": 47, "title": "MANCE: Manifold Aware Concept Erasure", "authors": "Matan Avitan; Yoav Goldberg; Yanai Elazar", "org": "Bar-Ilan University and Allen Institute for Artificial Intelligence (Ai2)", "summary": "Constrains representation interventions to an estimated natural-data manifold. Iterative concept erasure seeks to remove target information while reducing collateral damage to correlated concepts.", "keys": "concept erasure, activation intervention, manifold geometry, nonlinear probes, surgicality.", "url": "https://arxiv.org/abs/2607.03973", "official": "https://neurips.cc/virtual/2026/poster/151590", "alt": "MANCE: Manifold-Aware Concept Erasure.", "q": "Can a model forget one concept without damaging related knowledge? Removing a direction from a representation can push it away from patterns seen in real data. The study asks whether following the geometry of natural examples limits that damage.", "review": "ZR2KTfCX8Y", "arxiv": "2607.03973", "evidence": "https://thelatestinai.com/papers/2607.03973"}, {"id": 48, "title": "What Do Audio Models Really Hear? Layer Selection and Mechanistic Structure in Sound Representations", "authors": "Arnesh Batra", "org": "IIIT Delhi (author’s institutional profile)", "summary": "The Audio Interpretability Atlas compares layers of frozen speech, music and sound encoders, finding that task-relevant information often appears before the last layer. Geometry-based layer selection and few-shot probes can guide efficient readout and pruning.", "keys": "audio interpretability, layer probing, CKA, representation geometry, pruning.", "url": "https://jalammar.github.io/neurips_2026/p/151749/", "official": "https://neurips.cc/virtual/2026/poster/151749", "alt": "", "q": "Which layer of an audio model best captures a particular sound property? Later layers may discard details that matter for a new task. The authors ask whether representation geometry and a few labeled examples can identify where to read out that information.", "review": "YNzJ1MzFGS", "arxiv": ""}, {"id": 49, "title": "Beyond the Prompt: Leveraging Pre-Decoding States for Jailbreak Detection in dLLMs", "authors": "Adam Hazimeh; Amel Abdelraheem; Ke Wang; Mariam Salman; Ljiljana Dolamic; Gérôme Bovet; Pascal Frossard", "org": "EPFL, American University of Beirut and Armasuisse Cyber-Defence Campus", "summary": "ReFuse combines linear classifiers on prompt states and masked-response pre-decoding states of diffusion language models. It detects complementary jailbreak signals before the full response is generated, without modifying the backbone.", "keys": "jailbreak detection, diffusion LLMs, hidden states, linear probing, safety classifiers.", "url": "https://arxiv.org/abs/2611.10258", "official": "https://neurips.cc/virtual/2026/poster/151177", "alt": "", "q": "Can a diffusion language model flag a jailbreak before it generates a response? Its masked response positions already contain internal signals shaped by the prompt. The study asks whether these signals reveal risks that a prompt-only classifier misses.", "review": "cQKisMHGgm", "arxiv": "2611.10258", "evidence": "https://thelatestinai.com/papers/2611.10258"}, {"id": 50, "title": "Rethinking LLM Fine-Tuning via Weight Space Reparameterization: Preserving Safety during Downstream Adaptation", "authors": "Min-Seong Kim; Jongbok Won; Jeesup Park; Yonghee Choi; Dong-Jun Han", "org": "Yonsei University", "summary": "WSR-Tune reparameterizes model weights to concentrate safety-related information into a small set of directions, freezes those directions, and adapts the rest. It seeks to retain alignment during downstream fine-tuning.", "keys": "safety alignment, weight reparameterization, fine-tuning, subspaces, interference.", "url": "https://arxiv.org/abs/2610.26443", "official": "https://neurips.cc/virtual/2026/poster/153897", "alt": "", "q": "Can a language model learn a new task while retaining its safety behavior? Updating many weights at once may change capabilities that fine-tuning was meant to preserve. The authors ask whether safety information can be concentrated in a few directions and protected during training.", "review": "HssNfd9nbe", "arxiv": "2610.26443"}, {"id": 51, "title": "Sequential Behavioral Watermarking for LLM Agents", "authors": "Hyeseon An; Shinwoo Park; Dongsu Kim; Yo-Sub Han", "org": "Yonsei University; University of Luxembourg (poster)", "summary": "SeqWM embeds keyed provenance signals into history-conditioned action transitions rather than relying on generated text. Verification is designed to remain reliable when observed traces have missing or corrupted events.", "keys": "behavioral watermarking, provenance, action transitions, trajectory verification, robustness.", "url": "https://arxiv.org/abs/2605.11036", "official": "https://neurips.cc/virtual/2026/poster/150882", "alt": "", "q": "Can an observer verify which agent produced a sequence of actions when no generated text survives? Each choice depends partly on the actions that came before it. The challenge is to make a provenance signal detectable even when the record is incomplete or corrupted.", "review": "ehO9ULukTj", "arxiv": "2605.11036"}, {"id": 52, "title": "Chain-of-Thought Is Not Explainability", "authors": "Fazl Barez; Tung-Yu Wu; Iván Arcuschin; Michael Lan; Vincent Wang; Noah Siegel; Nicolas Collignon; Clement Neo; Isabelle Lee; Alasdair Paren; John Yan; Adel Bibi; Damiano Fornasiere; Robert Trager; Yanai Elazar; Yoshua Bengio", "org": "University of Oxford; Mila / Université de Montréal; University of Washington; Martian; Google DeepMind; University College London; NTU; University of Southern California; LawZero (paper-listed organizations; some authors independent)", "summary": "Position paper arguing that verbalized reasoning traces are not sufficient or necessary evidence of the actual internal computation driving model behavior. It reviews failures of faithfulness and advocates stronger validation before relying on CoT for assurance.", "keys": "chain-of-thought, faithfulness, explainability, causal validation, safety monitoring.", "url": "https://arxiv.org/abs/2611.31271", "official": "https://neurips.cc/virtual/2026/poster/140085", "alt": "Chain-of-Thought Is Not Sufficient for Explainability.", "q": "Does a plausible written explanation reveal how a model reached its answer? A model can describe a convincing line of reasoning without using it to make the decision. The paper asks what independent evidence would justify trusting that account.", "review": "JHXwv04ufz", "arxiv": "2611.31271"}, {"id": 53, "title": "SPECS: Faster Test-Time Scaling through Speculative Drafts and Dynamic Switching", "authors": "Mert Cemri; Nived Rajaraman; Rishabh Tiwari; Xiaoxuan Liu; Kurt Keutzer; Ion Stoica; Kannan Ramchandran; Ahmad Beirami; Ziteng Sun", "org": "UC Berkeley; Microsoft Research; Google (partial)", "summary": "A fast draft model proposes candidate reasoning sequences; a stronger target model and reward model evaluate them. Soft verification and dynamic switching reserve expensive computation for more difficult steps.", "keys": "speculative drafting, test-time scaling, dynamic switching, reward models, inference latency.", "url": "https://jalammar.github.io/neurips_2026/p/155889/", "official": "https://neurips.cc/virtual/2026/poster/155889", "alt": "", "q": "Which reasoning steps need an expensive model? A faster model can draft several possible continuations. The challenge is to decide when to accept a draft and when to switch to the stronger model.", "review": "24r1YmB7zX", "arxiv": "2506.15733"}, {"id": 54, "title": "Rethinking Knowledge Distillation for Diffusion Language Models", "authors": "Yuxuan Sun; Yuanjian Xu; Jianing Hao; Yu Li; Sowmen Das; Zhong Li; Sangwoong Yoon; Miguel Rodrigues", "org": "Microsoft Research and collaborators (partial)", "summary": "Identifies failures of direct forward-KL distillation for masked diffusion language models and proposes a two-phase data-free framework. It combines teacher-generated supervision with student-generated states, confidence weighting and stabilization.", "keys": "knowledge distillation, diffusion LLMs, forward KL, on-policy distillation, small models.", "url": "https://arxiv.org/abs/2611.33670", "official": "https://neurips.cc/virtual/2026/poster/152596", "alt": "", "q": "Why can a smaller diffusion model struggle to imitate a teacher’s token probabilities? The student may encounter different patterns of masked tokens as it generates text. Can training on its own intermediate states help it recover from mistakes?", "review": "RwFzh7uPPD", "arxiv": "2611.33670"}, {"id": 55, "title": "Efficient and Simple Data Mixing All The Time", "authors": "Michael Hu; Apurva Gandhi; Kyunghyun Cho; Tal Linzen; Pratyusha Sharma", "org": "New York University (poster)", "summary": "OP-Mix estimates useful dataset mixtures by interpolating temporary low-rank model updates rather than retraining many proxy models. It supports pretraining, continual learning and instruction tuning using a common data-mixing approach.", "keys": "data mixing, LoRA, continual learning, compute efficiency, validation optimization.", "url": "https://arxiv.org/abs/2605.15220", "official": "https://neurips.cc/virtual/2026/poster/154977", "alt": "", "q": "How much training data should come from each source? Training a separate model for every mixture is expensive. Can combinations of small, temporary weight updates predict which mixture will work best?", "review": "9UVUeqvO8L", "arxiv": "2605.15220"}, {"id": 56, "title": "Synthetic Pre-Pre-Training Improves Language Model Robustness to Noisy Pre-Training Data", "authors": "Xu Guo; Runyu Peng; Jian Tong; Yunhua Zhou; Haijun Lv; Zhihui Lu; Qipeng Guo", "org": "Fudan University; Shanghai Innovation Institute; Shanghai AI Laboratory; New York University (poster)", "summary": "Pre-trains language models on structured synthetic sequences before natural-language pretraining. The synthetic structural prior improves robustness to noise in subsequent training data in the reported experiments.", "keys": "synthetic pre-pretraining, noisy data, random recurrent generators, robustness, inductive bias.", "url": "https://arxiv.org/abs/2605.10129", "official": "https://neurips.cc/virtual/2026/poster/154925", "alt": "", "q": "Can a model learn to recognize structure before it sees real text? Synthetic sequences let it practice on clear patterns first. The test is whether that preparation helps when later training text contains noise.", "review": "9wSLJmqdd1", "arxiv": "2605.10129"}, {"id": 57, "title": "Generative Active Learning via Bayesian Acquisition for Improving the Efficiency of Synthetic Data", "authors": "Jeongjun Lee; Gyeonghoon Ko; Juho Lee", "org": "KAIST (lead institution)", "summary": "GALBA estimates epistemic uncertainty via a last-layer Laplace approximation and BALD, then steers a diffusion generator toward informative synthetic samples using Feynman–Kac techniques.", "keys": "active learning, synthetic data, BALD, Laplace approximation, diffusion steering.", "url": "https://jalammar.github.io/neurips_2026/p/149816/", "official": "https://neurips.cc/virtual/2026/poster/149816", "alt": "", "q": "Which synthetic examples would teach a model the most? Some examples expose gaps in its knowledge, while others are inherently ambiguous. Can estimates of that distinction guide a diffusion model toward more informative samples?", "review": "n94j33Dy4F", "arxiv": ""}, {"id": 58, "title": "Finetuning with Sampling: Make SFT Generalize, Not Forget", "authors": "Aayush Karan; Sitan Chen; Yilun Du", "org": "Harvard University", "summary": "Uses MCMC sampling to refine expert demonstrations so they are more consistent with the student model's own distribution before supervised fine-tuning. It targets better generalization and less forgetting than ordinary off-policy SFT.", "keys": "SFT, on-policy learning, MCMC, distribution mismatch, catastrophic forgetting.", "url": "https://arxiv.org/abs/2610.02140", "official": "https://neurips.cc/virtual/2026/poster/150118", "alt": "", "q": "What happens when expert demonstrations differ sharply from answers a student model would produce? The authors ask whether sampling can bring the examples closer to the student’s own distribution. Can the student then learn new tasks while retaining earlier skills?", "review": "kXgdaUrvBN", "arxiv": "2610.02140"}, {"id": 59, "title": "Neural Bayesian Filtering", "authors": "Christopher Solinas; Radovan Haluska; David Sychrovsky; Finbarr Timbers; Nolan Bard; Michael Buro; Martin Schmid; Nathan R. Sturtevant; Michael Bowling", "org": "University of Alberta; Alberta Machine Intelligence Institute; Charles University; DeepMind; EquiLibre Technologies; Sony (poster, partial)", "summary": "Represents uncertain belief distributions as compact embeddings. The filter samples particles from a learned generator, propagates them through known dynamics and re-embeds them using observation likelihoods to approximate Bayesian updates.", "keys": "Bayesian filtering, belief embeddings, particle filters, partial observability, state estimation.", "url": "https://arxiv.org/abs/2510.03614", "official": "https://neurips.cc/virtual/2026/poster/154508", "alt": "", "q": "How can a system track a hidden state as observations arrive? Keeping every plausible state in memory can be costly. Can a compact vector preserve enough uncertainty to reconstruct possibilities and update their probabilities?", "review": "D4Tzo5hpy3", "arxiv": "2510.03614"}, {"id": 60, "title": "Attention-Based Neural Causal Models under Markov Equivalence", "authors": "Adiba Ejaz; Yushu Pan; Hongshuo Yang; Elias Bareinboim", "org": "Columbia University (poster)", "summary": "Uses attention-based neural causal models compatible with multiple directed graphs in a Markov equivalence class. The method optimizes interventional predictions across admissible causal structures to estimate partial-identification bounds.", "keys": "causal inference, CPDAG, Markov equivalence, intervention bounds, neural causal models.", "url": "https://openreview.net/forum?id=kdCfYqLJze", "official": "https://neurips.cc/virtual/2026/poster/150107", "alt": "", "q": "Several causal graphs can explain the same observed dependencies. How much could the predicted effect of an intervention vary across those graphs? The authors seek upper and lower bounds that reflect the unresolved causal directions.", "review": "kdCfYqLJze", "arxiv": ""}, {"id": 61, "title": "Bridging Graph Worlds: Neural Approximation of Gromov-Wasserstein Distances", "authors": "Dong Qiao; Chris Ding; Jicong Fan", "org": "Chinese University of Hong Kong, Shenzhen (at least one author; partial)", "summary": "NeuralGW learns a fast surrogate for the Gromov–Wasserstein distance between graphs using graph encoders, a Transformer and multiple kernel discrepancy features. It aims to avoid solving costly transport problems for each comparison.", "keys": "Gromov–Wasserstein, optimal transport, graph similarity, MMD, neural approximation.", "url": "https://jalammar.github.io/neurips_2026/p/151656/", "official": "https://neurips.cc/virtual/2026/poster/151656", "alt": "", "q": "How can we compare graphs whose nodes have no obvious correspondence? Solving a fresh transport problem for each pair is expensive. Can a neural network estimate the same structural distance from learned graph features?", "review": "Z1aNhxbf76", "arxiv": ""}, {"id": 62, "title": "Prediction Under Imperfect Compression: A Theory of Approximate MDL", "authors": "Qian Li; Xinyu Mao; Shang-Hua Teng; Guangxu Yang", "org": "Shenzhen Research Institute of Big Data; University of Southern California", "summary": "Analyzes when approximate optimization of Minimum Description Length still guarantees reliable sequential prediction. It distinguishes additive approximation errors from multiplicative ones and clarifies the conditions under which compression-based learning generalizes.", "keys": "minimum description length, compression, prediction, approximation, learning theory.", "url": "https://arxiv.org/abs/2606.04834", "official": "https://neurips.cc/virtual/2026/poster/150363", "alt": "", "q": "How close to the shortest possible description must a learner get to predict reliably? A compressor might waste a fixed number of bits or a fraction of the total length. Do those errors have different consequences for future predictions?", "review": "id5F8lsOvb", "arxiv": "2606.04834", "award": "Best Paper Runner-up"}, {"id": 63, "title": "Proper Scoring Rules for Agentic Uncertainty Quantification", "authors": "Suresh Raghu; Satwik Pandey; Shashwat Pandey", "org": "Independent researchers", "summary": "Introduces Trajectory Proper Score, a family of strictly proper scoring rules for prefix-conditioned probabilities of eventual agent success. The framework evaluates calibration across the entire execution rather than only at completion.", "keys": "trajectory proper score, calibration, success prediction, uncertainty, agent monitoring.", "url": "https://arxiv.org/abs/2605.24756", "official": "https://neurips.cc/virtual/2026/poster/155086", "alt": "", "q": "How should we score an agent’s changing estimate of its chance of success? An early prediction may be reasonable even if a later step derails the task. Can a score reward honest probabilities at every point along the way?", "review": "8XnA3xBaF5", "arxiv": "2605.24756"}, {"id": 64, "title": "Tracing the Cascade: A Topology-Aware Evaluation Framework for Scientific Agent Hallucinations", "authors": "Xinshun Feng; Ziqi Miao; Lijun Li; Jing Shao", "org": "Beihang University; Shanghai Artificial Intelligence Laboratory (poster)", "summary": "SCHEMA uses scientific concept graphs to weight the severity of unsupported or refuted claims. Evidence verification and counterfactual replay investigate whether correcting a claim repairs downstream reasoning failures.", "keys": "hallucination, concept graphs, topology, counterfactual replay, failure attribution.", "url": "https://arxiv.org/abs/2608.00711", "official": "https://neurips.cc/virtual/2026/poster/139645", "alt": "", "q": "Which unsupported scientific claims cause later reasoning to fail? A claim that many conclusions depend on may matter more than an isolated error. Does correcting it and replaying the reasoning repair those conclusions?", "review": "DZxHV6tNsz", "arxiv": "2608.00711"}, {"id": 65, "title": "From Intent to Evidence: A Categorical Approach for Structural Evaluation of Deep Research Agents", "authors": "Shuoling Liu; Zhiquan Tan; Kun Yi; Hui Wu; Yihan Li; Jiangpeng Yan; Liyuan Chen; Kai Chen; Qiang Yang", "org": "Hong Kong University of Science and Technology and collaborators (partial)", "summary": "Models deep research as structure-preserving mappings between intent, retrieval and evidence-grounded reasoning. A benchmark tests multi-hop evidence chains, cross-source alignment, ordering and verification rather than only final answers.", "keys": "category theory, deep research, structural evaluation, evidence, provenance.", "url": "https://arxiv.org/abs/2603.25342", "official": "https://neurips.cc/virtual/2026/poster/153875", "alt": "", "q": "Does a research agent preserve the user’s intent as it gathers evidence? A plausible final answer can hide missing links between sources. How can an evaluation test whether the agent connected and verified each link in the right order?", "review": "I6Icjutm2f", "arxiv": "2603.25342"}, {"id": 66, "title": "Strengthen Out-of-Distribution Detection via Adaptive Mahalanobis Gap", "authors": "Kunpeng Sui; Rundong He; Jie Su", "org": "University of Jinan; Hong Kong Polytechnic University (poster)", "summary": "AMG adjusts representation geometry and incorporates class-specific variance into multi-prototype Mahalanobis gap scoring. It aims to better separate in-distribution data from unfamiliar inputs.", "keys": "OOD detection, Mahalanobis distance, feature geometry, anomaly detection, prototypes.", "url": "https://jalammar.github.io/neurips_2026/p/148207/", "official": "https://neurips.cc/virtual/2026/poster/148207", "alt": "", "q": "How can a classifier recognize an input unlike anything it learned from? Some familiar classes naturally span a wider range than others. Can distances to several representative examples, adjusted for class variability, better identify unfamiliar inputs?", "review": "zYv58OEor2", "arxiv": ""}, {"id": 67, "title": "Sample Transform Cost-Based Training-Free Hallucination Detector for Large Language Models", "authors": "Zeyang Ding; Xinglin Hu; Jicong Fan", "org": "Chinese University of Hong Kong, Shenzhen (lead affiliation, partial)", "summary": "Measures Wasserstein transport costs between hidden-state distributions of multiple sampled responses and summarizes their dispersion and complexity. A surrogate teacher-forcing approach extends the detector to black-box generators.", "keys": "hallucination detection, Wasserstein distance, uncertainty, multiple sampling, training-free.", "url": "https://arxiv.org/abs/2603.22303", "official": "https://neurips.cc/virtual/2026/poster/154259", "alt": "", "q": "Can differences between several generated answers reveal a hallucination without training a detector? The authors measure how much the internal representations would need to move to match one another. Can a second model supply that signal when the generator hides its internal states?", "review": "F6wp9J9jVl", "arxiv": "2603.22303"}, {"id": 68, "title": "SMI: Statistical Membership Inference for Reliable Unlearned Model Auditing", "authors": "Jialong Sun; Zeming Wei; Jiaxuan Zou; Jiacheng Gong; Jie Fu; Chengyang Dong; Heng Xu; Jialong Li; Bo Liu", "org": "Hong Kong University of Science and Technology; Peking University; Shanghai AI Laboratory and collaborators (poster, partial; verify exact affiliations)", "summary": "Challenges the assumption that failed membership inference proves successful machine unlearning. It develops a statistical auditing approach intended to detect residual evidence of memorization more reliably, without conventional shadow-model training.", "keys": "machine unlearning, membership inference, privacy auditing, statistical testing.", "url": "https://jalammar.github.io/neurips_2026/p/153407/", "official": "https://neurips.cc/virtual/2026/poster/153407", "alt": "", "q": "If a test cannot tell whether a model saw a particular example, has the model really forgotten it? An insensitive test could miss residual memorization. Can a statistical audit detect that evidence without training extra models to mimic the original?", "review": "LZfoK7J0Q5", "arxiv": "2602.01150"}, {"id": 69, "title": "OmicsGBench: A Framework for Evaluating Graph Neural Networks on Omics Data", "authors": "Louisa Cornelis; Johan Mathe; Louis Van Langendonck; Guillermo Bernárdez; Nina Miolane", "org": "University of California, Santa Barbara; Atmo, Inc.; Universitat Politècnica de Catalunya", "summary": "Standardizes graph construction, data processing and evaluation for graph-level predictions from omics expression measurements. The benchmark compares GNNs against simpler baselines in the difficult regime of few samples and many biological features.", "keys": "omics, biological graphs, benchmarking, graph classification, reproducibility.", "url": "https://arxiv.org/abs/2605.15511", "official": "https://neurips.cc/virtual/2026/poster/139271", "alt": "", "q": "Do graph neural networks outperform simpler models on molecular expression data? These datasets often contain many more features than samples. How much advantage remains when every method uses consistent preprocessing and evaluation?", "review": "", "arxiv": "2605.15511"}, {"id": 70, "title": "AgentAbstain: Do LLM Agents Know When Not to Act?", "authors": "Xun Liu; Yi Evie Zhang; Vira Kasprova; Parisa Rabbani; Pardis Sadat Zahraei; Tianyu Zhang; Ali Ebrahimpour-Boroojeny; Varun Chandrasekaran", "org": "University of Illinois Urbana-Champaign", "summary": "Constructs paired should-act and should-abstain tasks in executable sandbox environments through controlled changes to instructions, tools or state. It evaluates whether agents recognize ambiguity, conflicts and failure conditions that warrant abstention.", "keys": "agent abstention, selective prediction, runtime safety, sandbox, benchmark.", "url": "https://arxiv.org/abs/2607.10059", "official": "https://neurips.cc/virtual/2026/poster/139558", "alt": "", "q": "Can an agent tell when it should leave a task untouched? A small change to an instruction, tool or system state can make an otherwise appropriate action unwarranted. Does the agent change its decision when that single detail changes?", "review": "", "arxiv": "2607.10059"}, {"id": 71, "title": "Are Evaluation Outcomes Artifacts of Design Choices? Evidence from 1,134 Counterfactual Resume Screening Studies", "authors": "Nicole Meister; Hannah Cha; Mohammed Alsobay; Alex Chouldechova; Alex Dow; Carlos Guestrin; Jennifer Wortman Vaughan; Hanna Wallach; Tatsunori Hashimoto; Solon Barocas", "org": "Stanford University; Microsoft Research; Apple; University of Washington; Cornell University (reported institutions; partial)", "summary": "Studies how reasonable variations in evaluation design change conclusions about demographic bias in generative-AI resume screening. The revised preprint uses a different subtitle and experimental counts; consult the linked version for its exact reported results.", "keys": "evaluation design, sensitivity analysis, audit studies, fairness, benchmark validity.", "url": "https://arxiv.org/abs/2612.15599", "official": "https://neurips.cc/virtual/2026/poster/138976", "alt": "", "q": "How sensitive are findings of demographic bias in résumé screening to the way researchers design the evaluation? Several reasonable tests can address the same hiring question. Do they agree on the direction and size of the apparent disparity?", "review": "sy5IWI4jWC", "arxiv": "2612.15599", "award": "Best Paper Runner-up"}, {"id": 72, "title": "HABIT: Human-Aware Behavior and Interaction Training Dataset for Robot Manipulation", "authors": "Jaehwi Song; Suchae Jeong; Byeongguk Jeon; Sungdong Kim; Hyungmok Son; Kimin Lee", "org": "Config; KAIST", "summary": "HABIT records 10,563 demonstrations across 60 tasks in which a person collaborates with a robot, works alongside it or gives it directions. The researchers find that robots trained with these demonstrations learn to time handovers, yield space and follow gestures that robots trained in isolation can miss.", "keys": "robotics, embodied agents, human-robot interaction, robot manipulation, vision-language-action models, demonstrations, Evaluations and Datasets", "url": "https://arxiv.org/abs/2606.31682", "official": "https://neurips.cc/virtual/2026/poster/139828", "alt": "", "q": "A robot reaches for the right object before its partner points. How can we tell whether it learned to follow a gesture or simply memorised the task? HABIT asks what changes when demonstrations show the human cue before the robot responds.", "review": "2MmzwEyeO2", "arxiv": "2606.31682", "evidence": "https://habit-dataset.github.io/", "award": "Best Paper Runner-up"}];
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i)
+const topics=[
+['Diffusion Models',[1,2,4],'#e6dffa','#623dc0','How can a model generate many words at once?',
+'A diffusion model learns to recover structure from a corrupted example. For an image, the corruption might be random noise. For language, it can mean hiding words and teaching the model to fill the gaps. At generation time, the model can start with an entire sequence of blanks and refine it over several rounds.',
+'Both models can use Transformer attention. The difference is in the task they learn. An autoregressive model predicts the next token from the prefix. A masked diffusion model predicts missing tokens from the visible context on either side. Filling several gaps at once could make long responses faster to generate.',
+["When should a model commit to a word?", "In the garden example, choosing “rose” or “roses” changes whether the verb should be “is” or “are.” A left-to-right generator has already settled the noun when it reaches the verb. A parallel generator has to coordinate both choices while they are still uncertain.", "That tension explains the interest in refining a draft. Small blocks limit how many choices have to agree at once. Keeping words as continuous vectors lets the model delay choosing exact tokens. Either way, the gains depend on whether each update reliably improves the draft. If early mistakes grow or too many rounds are needed to resolve them, the advantage of working in parallel can disappear."]],
+['Graph Learning',[3,...range(8,21)],'#d6eee2','#08745b','What can a connection tell us?',
+'A graph represents objects as nodes and relationships as edges. A graph neural network updates a node using messages from its neighbors. A sequence model instead sees items in an order, so serializing the same network two ways can change what it learns.',
+'Two linked people might share interests, while two linked accounts might be a buyer and a seller. Mixing neighboring features indiscriminately can erase precisely the difference that makes a link useful.',
+["Which relationships should survive compression?", "A transport map can lose most of its street names and still tell you where to change trains. Remove a single interchange, though, and it can give you the wrong route. Learning from graphs presents the same dilemma. A model needs a compact description of the network, but what it can afford to discard depends on the question.", "This is why simply collecting information from more neighbors has limits. A useful model distinguishes a close-knit group from a bridge between groups, and recognizes when a link connects unlike things. Preserving those distinctions becomes especially valuable when labels are scarce or the model moves to a network where the same pattern of links carries a different meaning."]],
+['Reinforcement Learning',range(22,28),'#ffe1c8','#be501b','Which decision deserves the reward?',
+'An agent observes a state, chooses an action and receives feedback. Its policy is a rule for choosing actions to maximize expected cumulative reward. Supervised learning can supply the right answer at each step. A reward may arrive only after a whole sequence.',
+'A robot that drops an object may have made a bad move seconds earlier. Assigning credit correctly lets it learn from fewer attempts and avoids reinforcing lucky mistakes.',
+["Learning from a win without copying every move", "A robot can recover from a bad grip and still complete a task. Reward the entire sequence equally and it may repeat the bad grip along with the recovery. Yet a reward for every small movement can teach it to chase local improvements at the expense of the final goal.", "The shared challenge is to find the shortest piece of experience that explains a change in outcome. Comparing alternative paths, checking partial plans and remembering which past attempts helped all provide clues. The strongest test comes when the task changes. Can the agent reuse a good decision in a longer plan, or has it just memorized the sequence that earned a reward?"]],
+['Agents & World Models',[5,6,...range(29,37),72],'#d9e9fd','#255cb5','Can a system rehearse before it acts?',
+'An agent chooses actions, observes their effects and updates its plan. A world model predicts what might happen next. A chatbot can describe a move in a puzzle, while an agent with a simulator can try the move internally and check the consequences.',
+'Long tasks punish small mistakes. Rehearsal can save real attempts, but an inaccurate simulator can also make a bad plan look good.',
+["How can an agent recover from a wrong assumption?", "Imagine a booking agent that spends ten steps planning around a seat that has already sold. Giving it more time to think can make the itinerary more elaborate while leaving the original mistake untouched. What matters is how quickly evidence from the outside world can change the plan.", "Useful agents need a way to predict what an action will do, check that prediction and decide what to revise. A failed booking might require another seat, a different route or a change to the way availability is checked in future. The deeper problem is deciding which lesson belongs in the current plan and which one is reliable enough to keep for the next task."]],
+['Representation Learning',range(38,45),'#f8e6ef','#a6386b','What should a model remember about an input?',
+'An encoder maps a complex input to a vector. Its coordinates form a latent space, where distances can represent useful similarities. A good image embedding might keep the identity of a bicycle while ignoring its background.',
+'Similarity depends on the task. Two recordings with the same words may be close for transcription and far apart for speaker recognition. Learning a representation means choosing which differences matter.',
+["How much difference is worth preserving?", "Two photographs of the same street in summer and winter should match if you are finding a location. They should be easy to tell apart if you are estimating road conditions. A representation that makes the first task easy may quietly destroy information needed for the second.", "Learning from agreement across views gives models a powerful way to discover structure without labels. The risk is that rare cases and details visible in only one view get treated as noise. Looking at the geometry of the learned space helps reveal what survived. Which examples became neighbors, which stayed distinct and can a new task still recover the differences it needs?"]],
+['Interpretability & Safety',range(46,52),'#f6edbe','#916515','What evidence explains a model’s behavior?',
+'Interpretability studies how internal computations produce outputs. Observing that a feature predicts an answer is a clue. Changing that feature and checking how the answer changes provides stronger evidence of a causal role.',
+'A persuasive explanation can disagree with the computation that produced a decision. Reliable interventions require knowing where information lives and whether changing it damages other abilities.',
+["From spotting a signal to trusting an intervention", "Suppose a model’s internal activity predicts whether it will refuse a request. That signal could be part of the decision, a side effect of it or simply a response to familiar wording. Those possibilities matter little for prediction on familiar prompts, but they matter enormously if someone plans to edit the model.", "The research points toward a demanding standard of evidence. A candidate explanation should predict how behavior changes when the relevant internal feature is altered. A useful safety intervention must also preserve unrelated skills and keep working after adaptation. This gives us a practical test for any explanation, including one the model writes itself."]],
+['Efficient Training & Inference',[7,...range(53,58)],'#d9eff2','#006679','Where is extra computation worth spending?',
+'Training changes model parameters. Inference uses them to answer a new request. The first can be expensive because of repeated passes over data, the second because every new response may need many sequential steps.',
+'The cheapest individual step can still produce a costly system if it increases errors or forces retries. Efficiency comparisons need a quality target as well as a time or compute budget.',
+["Where does an extra unit of computation pay off?", "A cheap draft helps only if checking and correcting it costs less than producing the answer directly. The same accounting applies during training. A carefully chosen example can replace many repetitive ones, but choosing it can itself require expensive model runs.", "The opportunity is that some examples, context tokens and reasoning steps influence the outcome much more than others. A system that can identify them cheaply can spend its budget where mistakes are hardest to repair. The comparison worth making is the total cost of reaching a given quality level, including selection, communication, verification and retries."]],
+['Probability & Causality',range(59,62),'#f5dfd2','#a54334','What does the evidence actually pin down?',
+'Probabilistic models represent several possible explanations and update their weights with evidence. Causal models go further by describing what changes when we intervene. Rain predicts umbrellas, but making people carry umbrellas would not cause rain.',
+'When different explanations fit the same observations, reporting a range of plausible effects can be more informative than a precise estimate based on a hidden assumption.',
+["What can we still conclude after taking a shortcut?", "Imagine two explanations that fit every observation but predict different outcomes if we intervene. A faster calculation cannot make the evidence distinguish them. Even an exact calculation may have to return a range of answers.", "A second source of uncertainty comes from the computation itself. Compressing a belief into a vector or estimating a distance between graphs makes difficult problems tractable, but the shortcut may change the answer. The central question is whether the approximation preserves the distinctions that matter for the next prediction or decision, and how to tell when it does not."]],
+['Evaluation & Assurance',range(63,71),'#e5edcc','#506c1d','When should we trust a test result?',
+'Evaluation measures performance under chosen conditions. Assurance asks whether that evidence justifies relying on a system in its intended setting. An agent can reach the right answer by accident or take an action when the request is ambiguous.',
+'A single accuracy score hides how confident the model was, where an error entered the process and whether another reasonable test design would reverse the conclusion.',
+["Would the verdict survive a small change to the test?", "A research agent can cite the right source for the wrong reason. A screening model can appear fair under one choice of examples and biased under another. In both cases a single score leaves open whether the result reflects the system or the test.", "One way to separate them is to change a single condition and predict how a reliable system should respond. Correct a mistaken premise and see if later claims recover. Remove a necessary instruction and see if the agent pauses. An evaluation becomes more informative when it shows which changes should alter the answer and which should leave it alone."]],
+]
+papers.find(p=>p.id===16).org='SolverX · Max Planck Institute for Mathematics'
+function draw(el){
+const i=+el.dataset.i,w=el.offsetWidth,h=el.offsetHeight
+if(!w)return
+el.width=w*2;el.height=h*2
+const c=el.getContext('2d'),{PI,sin,cos,exp,sqrt,pow}=Math,T=PI*2
+let seed=648,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+c.scale(2,2);c.translate(w/2,h*.565);c.scale(i<0?w/320:Math.min(w/284,h/152),h/152)
+let ink=topics[i]?.[2+1]||'#7053af';c.strokeStyle=c.fillStyle=ink;c.lineWidth=.85
+function line(a,l=.85){c.lineWidth=l;c.beginPath();for(let p of a)c.lineTo(...p);c.stroke()}
+function dot(x,y,r,col=ink){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,T);c.fill()}
+function curve(n,f,l){line(Array.from({length:n+1},(_,j)=>f(j/n)),l)}
+if(i===-1){for(let j=0;j<45;j++)curve(200,t=>{let x=t*340-170,z=j/44;return [x,26*z-5+29*sin(x/42+z*3.6)-48*exp(-((x-25-z*48)**2)/1800)*cos(z*3)-11*sin(x/23+z*2)]},.46);return}
+if(i===0){
+for(let k=0;k<4700;k++){let a=rand()*T,b=rand()*T,r=52+18*cos(b)+5*sin(3*a),x=r*cos(a),y=r*sin(a),z=22*sin(b)+23*sin(2*a+.65),s=pow((1-cos(a))/2,3)*19+1;dot(x*1.22+(rand()+rand()-1)*s*3,.54*y+.82*z+(rand()+rand()-1)*s*1.6,rand()*.86+.32)}
+}
+if(i===1){let pts=Array.from({length:48},(_,k)=>{let u=k*2.4,r=sqrt((k+.5)/48);return [r*97*cos(u),r*62*sin(u)]})
+pts.forEach(([x,y],j)=>pts.slice(j+1).forEach(([a,b])=>{if(Math.hypot(a-x,b-y)<41)line([[x,y],[a,b]],rand()*.9+.35)}))
+pts.forEach(([x,y],j)=>{let r=2+rand()*3.5;dot(x,y,r);if(j%4===1)dot(x,y,r-1.4,topics[i][2])})}
+if(i===2){for(let j=0;j<5;j++){let x=-99+j*35,y=35-j*18;for(let k=0;k<18;k++)line([[x+k*2,y+k*.56],[x+k*2,y+k*.56+18]],.68)
+line([[x,y],[x+34,y+10],[x+57,y-3],[x+23,y-13],[x,y],[x,y+18],[x+34,y+28],[x+57,y+15],[x+57,y-3]],1.3)}
+curve(75,t=>[t*140-73,19-72*t-21*Math.abs(sin(t*PI*2))],1.5);for(let j=0;j<3;j++)dot(-73+j*70,19-j*36,4)
+line([[74,-42],[74,-70],[98,-65],[74,-56]],2)}
+if(i===3){for(let [x,y] of [[0,-38],[-61,7],[61,7],[0,38]]){for(let j=0;j<14;j++)line([[x-30,y-12+j*1.7],[x,y+2+j*1.7],[x+30,y-12+j*1.7]],.85);line([[x-30,y-12],[x,y-26],[x+30,y-12],[x+30,y+11],[x,y+25],[x-30,y+11],[x-30,y-12]],1.4)}}
+if(i===4){for(let j=-13;j<=13;j++)for(let s of [0,1])curve(80,t=>{let v=2*t-1,u=j/13,x=s?u:v,y=s?v:u;return [68*x+43*y,20*y-14*x+38*sin(3*x+.6)*cos(y*2)]})}
+if(i===5){for(let j=0;j<26;j++)curve(120,t=>[105*cos(T*t),sin(T*t)*(56-j*2.08)*(1-.55*cos(T*t)**2)],.95);dot(0,0,40,topics[i][2]);for(let k=0;k<120;k++){let a=k*T/120;line([[22*cos(a),22*sin(a)],[39*cos(a),39*sin(a)]])}dot(0,0,19);dot(7,-8,5,topics[i][2])}
+if(i===6){for(let j=0;j<28;j++)curve(100,t=>[j*5-68+42*cos(t*T+j*.1),45*sin(t*T)+16*cos(j*.18+t*T)],1.15)}
+if(i===7){for(let j=-20;j<=20;j++)curve(120,t=>{let x=t*180-90;return [x+j*1.6,35+j-95*exp(-((x+.8*j)**2)/1100-j*j/160)-35*exp(-((x-55)**2)/400-j*j/180)]})}
+if(i===8){for(let j=1;j<=12;j++){c.beginPath();c.arc(0,0,5*j,0,T);c.stroke()}for(let k=0;k<130;k++){let a=rand()*T,r=rand()**2*54;dot(r*cos(a)+14,r*sin(a)-7,1.9)}line([[-92,0],[92,0]]);line([[0,-66],[0,66]])}
+}
+const $=s=>document.querySelector(s),main=$('main'),input=$('input'),svg=(d,size=18,fill='none')=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="'+fill+'"><path d="'+d+'"/></svg>',mark='M6 3H18V21L12 17L6 21Z',arrow=svg('M5 12H19M12 5V19'),back='<a class="back" href="#topics">All topics</a>',art=i=>'<canvas aria-hidden="true" data-i="'+i+'"></canvas>',style=i=>'style="--bg:'+topics[i][2]+';--ink:'+topics[i][3]+'"',count=n=>n+' paper'+(n===1?'':'s')
+let saved=[],list=false
+try{saved=JSON.parse(localStorage.atlasSaved||'[]').filter(id=>papers[id-1])}catch{}
+$('#logo').innerHTML=Array.from({length:14},(_,i)=>'<ellipse cx="20" cy="10" rx="2.7" ry="9.4" transform="rotate('+i*360/14+' 20 20)"/>').join('')
+function nav(){ $('nav').innerHTML=['Topics','All papers','Saved'].map((s,i)=>{let hash=['topics','papers','saved'][i];return '<a class="navlink '+((location.hash.slice(1)||'topics')===hash&&!input.value?'active':'')+'" href="#'+hash+'">'+(i===2?svg(mark,16):'')+s+(i===2?' ('+saved.length+')':'')+'</a>'}).join('')}
+const awardSource='https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/'
+const medal=svg('M5 2H10L13 8H8ZM14 2H19L16 8H11ZM19 15A7 7 0 1 1 5 15A7 7 0 0 1 19 15ZM12 11.7L13 14L15.5 14.2L13.6 16L14.1 18.4L12 17.1L9.9 18.4L10.4 16L8.5 14.2L11 14Z',16)
+const recipients=papers.filter(p=>p.award).sort((a,b)=>a.award.localeCompare(b.award))
+function awardTag(p){
+ if(!p.award)return ''
+ return `<a class="award${p.award==='Best Paper'?'':' runner'}" href="${awardSource}" target="_blank" rel="noopener" title="NeurIPS 2026 Sydney · Official award announcement">${medal}${p.award}</a>`
+}
+function home(){return `<div class="hero"><h1>NeurIPS 2026</h1><p>Explore ${papers.length} papers across ${topics.length} research topics.</p><a class="award-link" href="#awards">${medal}Sydney awards · ${count(recipients.length)} ${arrow}</a>${art(-1)}</div><div class="row toolbar"><h2>Research topics</h2><div class="switch"><button aria-label="Grid view" aria-pressed="${!list}" onclick="list=false;render()">${svg('M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z')}</button><button aria-label="List view" aria-pressed="${list}" onclick="list=true;render()">${svg('M4 5H5M9 5H21M4 12H5M9 12H21M4 19H5M9 19H21')}</button></div></div><div class="${list?'list':'grid'}">${topics.map(([name,ids],i)=>`<a href="#topic-${i+1}" class="tile" ${style(i)}><div class="row"><span class="pill">${count(ids.length)}</span><span class="arrow">${arrow}</span></div>${art(i)}<h3>${name}</h3></a>`).join('')}</div>`}
+const demo='<div class="demo"><section><b>Autoregressive</b><code>The <em>roses</em><br>The roses in the garden <em>are</em><br>The roses in the garden are blooming.</code>Each new token extends the prefix. Intermediate steps are omitted.</section><section><b>Masked diffusion</b><code>The □ in the garden □ blooming.<br>The <em>roses</em> in the garden <em>are</em> blooming.</code>In a partially completed draft, one pass can predict both missing words.</section></div>' 
+const crosslinks=["[1|The Geometry of Noise] explains why predicting a velocity can keep small errors from growing during denoising. [2|Next-Block] tackles coordination by gradually teaching an existing language model to fill larger blocks. [4|ELF] takes a different route. It moves continuous vectors toward a sentence before turning them into words. Its flow model provides a useful comparison with masked diffusion.", "[3|LoReC] and [10|TRACE] ask how much structure survives the conversion to text or a sequence. [11|HeterSEED] separates what a node means from where it sits, while [16|PRAT] changes the geometry used to represent dissimilar neighbors. These choices affect what a model can transfer to [14|a new clustering task], infer from [19|group labels] or recover when [20|graphs stay on separate devices].", "[22|SEAR] evaluates partial action sequences, while [24|counterfactual reasoning] compares a flawed path with a repaired one. Both look for the moment that changed the outcome. [26|ProPO] brings this idea to prompt editing, [27|Nemotron-Cascade] to a sequence of training stages and [28|MemRL] to the experience an agent chooses to reuse.", "[6|NextLat] asks what a model can learn about the world from predicting its next internal state. [30|Agent2World] makes those predictions testable in executable environments. For a robot sharing a workbench, a person’s gesture can change the next move. [72|HABIT] shows why the timing of that gesture matters. When reality disagrees with a prediction, a system might revise [31|what it remembers], [32|how much effort it spends] or even [36|how it changes its own code].", "[38|PEIRA] and [45|LeJEPA] study what prediction between views can recover. [40|MGRD] protects differences between views, while [41|MIRAGE] varies how strongly individual nodes should agree. [43|DPLC] makes the stakes concrete for rare groups that would otherwise disappear into larger clusters.", "[46|LoRAcles] looks for evidence in changed weights and [48|the audio study] compares signals across layers. [47|MANCE] and [50|WSR-Tune] then ask whether a targeted edit can preserve other capabilities. The [52|position paper on chain-of-thought] explains why an eloquent account of a decision still needs independent checks.", "[7|Interleaved attention] reduces coordination between devices and [53|SPECS] decides which drafts deserve expensive verification. During training, [55|OP-Mix] estimates which datasets to emphasize, [57|GALBA] chooses informative synthetic examples and [58|sampling for fine-tuning] adapts demonstrations to the student. All trade a little selection work for less work later.", "[59|Neural Bayesian Filtering] compresses a distribution and [61|NeuralGW] approximates an expensive graph comparison. [62|Approximate MDL] asks how much optimization error prediction can tolerate. [60|Neural causal models] identify a separate limit. Even perfect computation cannot settle which of several compatible causal graphs generated the observations.", "[63|Trajectory scoring] checks confidence along the way. [64|SCHEMA] and [65|the deep research benchmark] trace the evidence behind a conclusion. [70|AgentAbstain] tests whether a changed circumstance should stop an action, while the [71|résumé audit] asks whether changing the test itself could reverse an apparent finding."]
+function reading(i){return crosslinks[i].replace(/\[(\d+)\|([^\]]+)\]/g,(_,id,name)=>'<button class="jump" onclick="showPaper('+id+')">'+name+'</button>')}
+function showPaper(id){const el=$('#paper-'+id+' details');el.open=true;el.querySelector('summary').focus({preventScroll:true});el.closest('.card').scrollIntoView({block:'start'})}
+function topic(i){let [name,ids,bg,ink,q,a,b,c]=topics[i];return `${back}<div ${style(i)}><div class="banner"><div><div class="micro">${count(ids.length)}</div><h1>${name}</h1></div>${art(i)}</div><div class="reader"><div class="intro"><h2>${q}</h2><p>${a}</p>${i===0?demo:''}<p>${b}</p><div class="synthesis"><span class="micro">Across the research</span><h2>${c[0]}</h2><p>${c[1]}</p><p>${c[2]}</p><p class="bridge">${reading(i)}</p></div></div>${collection(ids.map(n=>papers[n-1]))}</div></div>`}
+function collection(ps){return ps.length?`<div class="row"><h2>${count(ps.length)}</h2><button class="exp" onclick="toggleAll()">Expand all</button></div>${ps.map(card).join('')}`:'<p class="empty">'+(input.value?'No papers match. Try a different title, author or keyword.':'Select the bookmark on a paper to save it in this browser. <a href="#papers">Browse papers</a>')+'</p>'}
+function bookmark(id){return svg(mark,20,saved.includes(id)?'currentColor':'none')}
+function save(id,btn){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];try{localStorage.atlasSaved=JSON.stringify(saved)}catch{}nav();btn.innerHTML=bookmark(id);btn.setAttribute('aria-pressed',saved.includes(id));if(location.hash==='#saved'&&!input.value)btn.closest('.card').remove();if(!saved.length&&location.hash==='#saved'&&!input.value)render();else if(location.hash==='#saved'&&!input.value)$('.reader h2').textContent=count(saved.length)}
+const paperMaps=[
+ [
+  "compare",
+  "How prediction errors travel through denoising",
+  "noise Noisy sample: The model sees the sample without a noise-level tag.",
+  "diverge Predict noise: Small estimation errors can grow during sampling.",
+  "field Predict velocity: The learned direction can stabilize the trajectory.",
+  "converge Why paths differ: The geometry of the energy surface changes the effective step size."
+ ],
+ [
+  "flow",
+  "From a single next token to a block of predictions",
+  "prefix Pretrained model: Begin with a model that predicts one token after a prefix.",
+  "mask Mask a block: Train it to recover several missing positions together.",
+  "blocks Grow the block: Increase block size gradually while retaining next-token guidance.",
+  "tokens Decode in blocks: Fill positions in parallel, then move to the next block."
+ ],
+ [
+  "merge",
+  "How a language model uses graph context",
+  "graph Read the graph: Bring node and link information into the language model.",
+  "focus Look and remember: Use attention to find relevant structure and retain it in the network.",
+  "pair Contrast nodes: Distinguish nodes that play different roles in the graph.",
+  "graph Combine evidence: Use structural cues alongside the text for the prediction."
+ ],
+ [
+  "flow",
+  "Turning continuous motion into discrete language",
+  "noise Sample noise: Start with a random vector at each token position.",
+  "field Learn a flow: Train a velocity field to move vectors toward word embeddings.",
+  "converge Refine together: Move the sequence through embedding space over continuous time.",
+  "tokens Select tokens: Map the final vectors to discrete vocabulary items."
+ ],
+ [
+  "loop",
+  "Exploring alternative reasoning paths",
+  "latent Encode the task: Represent the current reasoning state as a vector.",
+  "fork Sample a step: Allow several possible updates from the same starting state.",
+  "paths Follow a path: Feed the sampled state back into the reasoning module.",
+  "cluster Explore alternatives: Additional computation can produce competing hypotheses."
+ ],
+ [
+  "merge",
+  "Teaching a Transformer to predict what comes next",
+  "prefix Encode context: Read the observed tokens into a hidden state.",
+  "tokens Predict a token: Train the familiar next-token objective.",
+  "latent Predict a state: Also forecast the next internal representation.",
+  "layers Shared Transformer: Train both objectives together and keep the inference architecture."
+ ],
+ [
+  "flow",
+  "Reducing communication in sparse attention",
+  "tokens Long context: Relevant tokens may be spread across many devices.",
+  "stripe Interleave tokens: Distribute nearby positions across different devices.",
+  "focus Rank locally: Select high-scoring candidates within each partition.",
+  "mask Attend sparsely: Use the combined choices without an exact global ranking."
+ ],
+ [
+  "loop",
+  "Passing information between edges and nodes",
+  "graph Encode a problem: Represent stops as nodes and possible moves as weighted links.",
+  "edge Update edges: Refine local links using information at their endpoints.",
+  "focus Update nodes: Exchange wider context through attention across nodes.",
+  "route Choose a solution: Use both representations for decisions such as routing."
+ ],
+ [
+  "loop",
+  "Carrying particle interactions forward in time",
+  "cloud Current particles: Connect interacting particles at the current time.",
+  "edge Spatial update: Pass local interaction signals along graph edges.",
+  "layers Temporal update: Carry the latent state forward through a recurrent operator.",
+  "motion Predict motion: Use the updated state to simulate the next time step."
+ ],
+ [
+  "merge",
+  "What remains constant when traversal order changes",
+  "route Choose a root: The same graph can produce several token sequences.",
+  "tree Tree position: Describe where a node sits in the traversal tree.",
+  "ring Cycle position: Retain ring structure from the underlying graph.",
+  "tokens Encode the sequence: Combine both cues to reduce sensitivity to the root."
+ ],
+ [
+  "merge",
+  "Keeping node meaning separate from link structure",
+  "bipartite Mixed neighbors: Linked nodes may have different types and labels.",
+  "latent Semantic path: Extract what the features say about a node.",
+  "graph Structural path: Learn how the node connects to its neighborhood.",
+  "layers Combine signals: Use both sources without assuming linked nodes share a class."
+ ],
+ [
+  "merge",
+  "Splitting a large graph into manageable operations",
+  "groups Partition the graph: Organize related nodes into a hierarchy of components.",
+  "cluster Local filtering: Process structure inside each component.",
+  "edge Global filtering: Exchange information across components at a coarser scale.",
+  "layers Fuse scales: Recombine local and global structural features."
+ ],
+ [
+  "merge",
+  "Why matching nodes alone can miss a structural conflict",
+  "pair Align two graphs: Seek correspondences between two sets of nodes.",
+  "match Node assignments: Estimate which vertices describe the same object.",
+  "edge Edge assignments: Treat links as nodes in a line graph and match them too.",
+  "check Enforce agreement: Reconcile vertex matches with the links they imply."
+ ],
+ [
+  "flow",
+  "Using subgraphs as a common unit for clustering",
+  "groups Choose a unit: Start with a node neighborhood or a whole graph.",
+  "focus Extract subgraphs: Represent both kinds of task in the same format.",
+  "cluster Compare prototypes: Relate each subgraph to representative patterns.",
+  "groups Adapt clusters: Adjust for the new domain without requiring class labels."
+ ],
+ [
+  "merge",
+  "Explaining a group interaction at two levels",
+  "groups Observe a group: A single hyperedge connects several participants.",
+  "latent Node factors: Estimate low-dimensional features for each participant.",
+  "ring Group effects: Model variation specific to the whole interaction.",
+  "fit Fit the model: Estimate both effects to separate individual and group structure."
+ ],
+ [
+  "flow",
+  "Giving graph similarity both positive and negative directions",
+  "bipartite Link patterns: Observe which classes tend to connect to one another.",
+  "bars Spectral signature: Inspect the signs of the class compatibility spectrum.",
+  "axes Signed geometry: Initialize a metric with positive and negative directions.",
+  "pair Attention scores: Represent both attraction and repulsion between nodes."
+ ],
+ [
+  "merge",
+  "Reading agreement and disagreement across networks",
+  "groups Weight each edge: Estimate how strongly each link supports either pattern.",
+  "smooth Similar neighbors: Low-pass filtering emphasizes shared information.",
+  "wave Unlike neighbors: High-pass filtering preserves local differences.",
+  "layers Align domains: Transfer both patterns instead of dropping unlike neighbors."
+ ],
+ [
+  "flow",
+  "Recovering weak directions in a frozen graph encoder",
+  "layers Frozen features: Keep the underlying encoder fixed.",
+  "bars Inspect the spectrum: Identify directions that dominate the representation.",
+  "boost Reweight features: Strengthen weak directions and add missing ones.",
+  "latent Adapt the prompt: Expose useful features for the downstream task."
+ ],
+ [
+  "merge",
+  "Learning individual labels from group proportions",
+  "groups Aggregate labels: Know the class mix in each group but lack individual labels.",
+  "graph Topology: Use neighboring nodes to guide soft label assignments.",
+  "bars Class proportions: Retain the known group totals as a training signal.",
+  "focus Train the predictor: Combine soft labels and group supervision to classify nodes."
+ ],
+ [
+  "loop",
+  "Sharing model knowledge while keeping graphs local",
+  "groups Local clients: Each client holds a different private graph.",
+  "layers Distill outward: Transfer what local models learned about structure.",
+  "merge Shared knowledge: Combine signals without collecting the original graphs.",
+  "fork Distill back: Return knowledge to update each local model."
+ ],
+ [
+  "merge",
+  "Relating graph geometry to generalization",
+  "graph Connected split: Training and test nodes exchange information through edges.",
+  "cluster Within a class: Measure how tightly the representations concentrate.",
+  "pair Across classes: Measure separation between different class distributions.",
+  "bounds Bound the gap: Relate these quantities to possible generalization error."
+ ],
+ [
+  "loop",
+  "Learning a long plan while acting in short bursts",
+  "tokens Propose a chunk: Plan several actions before moving.",
+  "prefix Score prefixes: A causal critic evaluates every partial action sequence.",
+  "focus Execute briefly: Carry out only the first part of the plan.",
+  "route Observe and replan: Use the new state to adjust the next chunk."
+ ],
+ [
+  "merge",
+  "Balancing exploration with an unfamiliar goal",
+  "route New environment: The agent needs to learn how actions change its surroundings.",
+  "fork Explore: Use experience learned without a specified reward to probe dynamics.",
+  "target Follow a goal: Use supervised reward-following to choose useful actions.",
+  "path Adapt behavior: Balance learning about the environment with pursuing the goal."
+ ],
+ [
+  "compare",
+  "Finding the step that changed the outcome",
+  "fork Same problem: Start with reasoning attempts that differ in outcome.",
+  "diverge Original solution: Locate the steps along a path that needs repair.",
+  "converge Repaired solution: Align the corrected path with its original counterpart.",
+  "focus Assign credit: Use the differences to target learning at specific steps."
+ ],
+ [
+  "flow",
+  "Testing whether a search strategy scales",
+  "tree Build a task: Define valid solutions and a function for scoring them.",
+  "route Learn a search: Train the model to make a series of optimization moves.",
+  "fork Expand choices: Increase the number of candidate decisions at test time.",
+  "check Check transfer: Measure feasibility and solution quality on larger instances."
+ ],
+ [
+  "merge",
+  "Rewarding the process of editing a prompt",
+  "tokens Edit sequence: Record intermediate prompts as well as the final version.",
+  "trend Progress: Reward edits that improve the prompt along the way.",
+  "smooth Consistency: Check whether improvements hold across the sequence.",
+  "fit Update the editor: Combine these signals with the final outcome."
+ ],
+ [
+  "flow",
+  "Building reasoning skills across training stages",
+  "layers Student model: Begin with a compact language model.",
+  "target Train a domain: Use feedback from one family of reasoning tasks.",
+  "blocks Continue training: Carry the updated model into another domain.",
+  "check Retest earlier skills: Check whether new abilities coexist with earlier ones."
+ ],
+ [
+  "loop",
+  "Learning which memories are useful",
+  "cluster Retrieve episodes: Find previous situations similar to the new task.",
+  "bars Rank by utility: Prefer experiences that helped on previous attempts.",
+  "layers Reason with context: Give selected episodes to the fixed language model.",
+  "trend Update memory: Use the outcome to revise the usefulness estimate."
+ ],
+ [
+  "flow",
+  "Reconstructing supervision from tool logs",
+  "tokens Read the log: Observe actions and outcomes without an explicit task prompt.",
+  "target Infer intent: Work backward from the outcome to a plausible instruction.",
+  "bars Credit actions: Estimate which steps were informative about success.",
+  "fit Train the policy: Give useful actions more weight during training."
+ ],
+ [
+  "loop",
+  "Testing an executable model of a world",
+  "graph Specify rules: A research agent identifies objects and possible transitions.",
+  "layers Implement rules: A developer agent writes an executable environment.",
+  "check Simulate and test: Check individual rules and longer sequences of actions.",
+  "route Repair failures: Return failures to the developer and keep verified examples."
+ ],
+ [
+  "flow",
+  "Turning experience into reusable skills",
+  "tokens Review cases: Extract recurring patterns from an agent’s previous attempts.",
+  "tree Sort by scope: Separate general skills from task and action details.",
+  "check Assess usefulness: Keep helpful entries and manage harmful ones.",
+  "layers Retrieve skills: Supply relevant experience without updating model weights."
+ ],
+ [
+  "flow",
+  "Dividing a long task across three timescales",
+  "target Task goal: Identify the outcome the agent must achieve.",
+  "tree Strategy: Break the goal into longer-term objectives.",
+  "route Tactics: Plan intermediate steps with a separate reasoning budget.",
+  "focus Execution: Spend local context and computation on the current action."
+ ],
+ [
+  "merge",
+  "Generating a user response without looking ahead",
+  "prefix Current turn: Stop the visible dialogue at the point being simulated.",
+  "target Behavior target: Specify the observable or hidden trait to control.",
+  "tokens Available context: Use only information available at this turn.",
+  "merge Simulated reply: Generate a response conditioned on both target and history."
+ ],
+ [
+  "flow",
+  "Inferring a program from its execution",
+  "tokens Collect a trace: Observe the ordered states of an execution.",
+  "path Draw a path: Represent state changes as a geometric trajectory.",
+  "wave Encode the order: Capture interactions along the path with its signature.",
+  "tree Infer a program: Predict code capable of producing the observed behavior."
+ ],
+ [
+  "flow",
+  "Inferring material behavior from motion",
+  "cloud Observe shapes: Gather a sequence of point clouds over time.",
+  "motion Estimate context: Infer how the material responds to movement.",
+  "graph Condition the graph: Supply the inferred material representation to the simulator.",
+  "path Predict motion: Forecast behavior without explicit physical parameters."
+ ],
+ [
+  "loop",
+  "Improving the solver and its own editor",
+  "layers Run the solver: Use the current program to attempt a task.",
+  "check Review results: Identify where the current approach can improve.",
+  "fork Edit both roles: Change the solver and the program that proposes changes.",
+  "blocks Run the revision: Evaluate the revised system on the next attempt."
+ ],
+ [
+  "loop",
+  "Coordinating agents through hidden states",
+  "groups Different agents: Each model starts with its own internal representation.",
+  "latent Translate states: Learn how to communicate across agent representations.",
+  "merge Exchange signals: Integrate other agents’ information into the current state.",
+  "layers Repeat reasoning: Use revised states in the next round of collaboration."
+ ],
+ [
+  "merge",
+  "Finding features that predict a second view",
+  "pair Paired inputs: Start from two views of the same example.",
+  "latent Encode one view: Extract features to use as predictors.",
+  "layers Encode the other: Obtain a target representation for the paired input.",
+  "fit Align predictions: Fit a linear mapping and discourage constant representations."
+ ],
+ [
+  "merge",
+  "Making the search vector depend on the request",
+  "layers Multimodal input: Read text, images, video or sound.",
+  "focus Select content: Identify the relevant area of an image or interval in time.",
+  "target Interpret the query: Determine which property the instruction asks about.",
+  "latent Embed for retrieval: Combine internal features into a task-specific vector."
+ ],
+ [
+  "merge",
+  "Preserving differences between two views of a graph",
+  "pair Graph views: Encode two versions of the same underlying graph.",
+  "merge Shared information: Encourage agreement on features that both views support.",
+  "fork Complementary detail: Keep information specific to either view in separate dimensions.",
+  "axes Preserve geometry: Reduce redundancy while respecting the graph manifold."
+ ],
+ [
+  "merge",
+  "Varying the strength of alignment across nodes",
+  "pair Compare views: Identify corresponding nodes in two graph views.",
+  "bars Estimate reliability: Choose a stronger alignment target for reliable nodes.",
+  "groups Use group structure: Support weaker nodes when their local structure is trustworthy.",
+  "graph Train embeddings: Apply different learning signals to different nodes."
+ ],
+ [
+  "loop",
+  "Updating a compact memory as graph data changes",
+  "graph New domain: Receive graphs from a changing distribution.",
+  "cluster Compare distributions: Identify the structure the memory should capture.",
+  "latent Compress the update: Use a closed-form distribution match to revise memory.",
+  "layers Carry it forward: Adapt to the next domain without a new training run."
+ ],
+ [
+  "flow",
+  "Keeping small clusters from being absorbed by large ones",
+  "groups Unequal groups: Common patterns attract more assignments than rare ones.",
+  "fork Propose clusters: Allow additional groups through a Dirichlet process mixture.",
+  "boost Correct the bias: Reweight assignments by inverse selection probability.",
+  "cluster Preserve rare groups: Retain relationships between samples as clusters change."
+ ],
+ [
+  "compare",
+  "Comparing what two representation spaces preserve",
+  "pair Matched examples: Represent the same inputs in two different spaces.",
+  "axes First geometry: Measure local relationships along the first manifold.",
+  "wave Second geometry: Measure the corresponding relationships in the other space.",
+  "fit Compare metrics: Determine how similarly the spaces organize nearby points."
+ ],
+ [
+  "flow",
+  "When can a predictor recover hidden variables?",
+  "latent Hidden process: Start from latent variables evolving under restricted dynamics.",
+  "wave Observations: A nonlinear transformation hides the original coordinates.",
+  "fit Predict and align: Train predictive embeddings with Gaussian regularization.",
+  "axes Identify structure: Study recovery up to a linear change of coordinates."
+ ],
+ [
+  "flow",
+  "Reading learned behavior from changes in weights",
+  "layers Base model: Use a common model as a reference point.",
+  "blocks Collect adapters: Gather low-rank updates learned on different tasks.",
+  "cluster Discover structure: Learn recurring patterns across the updates without labels.",
+  "target Infer behavior: Estimate what a new adapter has learned from its weights."
+ ],
+ [
+  "loop",
+  "Removing a concept while staying near natural data",
+  "cluster Entangled features: The target and useful related concepts share directions.",
+  "wave Estimate the surface: Approximate where natural representations lie.",
+  "field Constrain the edit: Remove target information while staying near that surface.",
+  "check Reassess the result: Check what remains of the target and related information."
+ ],
+ [
+  "merge",
+  "Finding where a sound becomes recognizable",
+  "wave Encode audio: Record the activations of a frozen audio model at each layer.",
+  "axes Inspect geometry: Compare how the layers organize sound representations.",
+  "bars Probe the layers: Test which features help on a small labeled task.",
+  "focus Choose a layer: Select a useful readout even if it occurs before the final layer."
+ ],
+ [
+  "merge",
+  "Combining two signals before a response is generated",
+  "mask Initial state: The prompt is visible and the response positions are masked.",
+  "prefix Prompt signal: Read the hidden states of the supplied text.",
+  "blocks Response signal: Read the states of the still-masked output positions.",
+  "merge Combine scores: Estimate risk before the full response is generated."
+ ],
+ [
+  "merge",
+  "Separating protected and adaptable weight directions",
+  "axes Change coordinates: Concentrate safety information in a subset of weight directions.",
+  "layers Freeze a subset: Hold safety-related directions fixed during adaptation.",
+  "fit Update the rest: Learn the downstream task in the remaining directions.",
+  "check Evaluate both: Assess task performance and retention of safety behavior."
+ ],
+ [
+  "flow",
+  "Testing provenance from an action sequence",
+  "route Observe history: Use previous actions as context for the next transition.",
+  "stripe Mark transitions: Introduce a keyed pattern in action choices over time.",
+  "mask Incomplete trace: Some observed events may be missing or changed.",
+  "check Verify provenance: Test whether the remaining transitions carry the pattern."
+ ],
+ [
+  "compare",
+  "Testing whether a stated explanation is faithful",
+  "target Model decision: Observe an answer and the explanation offered for it.",
+  "tokens Stated reasoning: Identify what the explanation claims influenced the answer.",
+  "layers Independent evidence: Check which parts of the computation actually affected it.",
+  "check Compare accounts: Assess whether the claims explain the observed behavior."
+ ],
+ [
+  "flow",
+  "Deciding when a draft needs a stronger model",
+  "fork Propose drafts: Generate candidate reasoning paths with a fast model.",
+  "bars Verify candidates: Use the target and reward models to assess draft quality.",
+  "focus Choose a route: Keep promising drafts and switch on difficult steps.",
+  "path Continue reasoning: Spend more computation where verification warrants it."
+ ],
+ [
+  "flow",
+  "Teaching a smaller diffusion model on its own mistakes",
+  "layers Teacher guidance: Generate examples without relying on a separate training set.",
+  "mask Student rollout: Collect partially filled sequences the student actually visits.",
+  "bars Weight supervision: Adjust learning signals using confidence in the predictions.",
+  "fit Stabilize learning: Train on the student’s states as well as teacher examples."
+ ],
+ [
+  "flow",
+  "Estimating a data mixture without repeated retraining",
+  "groups Candidate sources: Separate the available training datasets.",
+  "blocks Temporary updates: Fit a small low-rank change for each source.",
+  "merge Blend changes: Interpolate those updates to estimate candidate mixtures.",
+  "bars Select proportions: Choose a promising balance for the main training run."
+ ],
+ [
+  "compare",
+  "Isolating the effect of an early structural prior",
+  "layers Starting model: Compare two training histories on the same noisy text.",
+  "stripe Synthetic warm-up: Learn structured sequences before natural-language training.",
+  "noise Direct training: Begin with the noisy natural-language data.",
+  "check Compare robustness: Test how each model responds as data quality changes."
+ ],
+ [
+  "loop",
+  "Generating examples that address uncertainty",
+  "cloud Candidate examples: Consider inputs a generator could produce.",
+  "bounds Estimate uncertainty: Approximate uncertainty in the model’s last layer.",
+  "field Guide sampling: Steer the diffusion process toward informative regions.",
+  "focus Select examples: Use the selected data to improve the learner."
+ ],
+ [
+  "flow",
+  "Bringing expert examples closer to the student",
+  "tokens Expert solution: Start with a demonstration of the desired behavior.",
+  "bars Estimate fit: Consider how likely it is under the student’s own distribution.",
+  "paths Refine by sampling: Use a Markov chain to adjust the demonstration.",
+  "fit Fine-tune: Train on refined examples and test for forgetting."
+ ],
+ [
+  "loop",
+  "Updating a belief as observations arrive",
+  "latent Current belief: Store uncertainty about the hidden state in a compact vector.",
+  "cloud Sample and move: Generate possible states and advance them using known dynamics.",
+  "focus Weight particles: Give greater weight to states consistent with the observation.",
+  "merge Compress again: Return the weighted possibilities to a belief vector."
+ ],
+ [
+  "compare",
+  "Bounding a causal effect when the graph is uncertain",
+  "pair Observational data: Several causal structures can explain the same observations.",
+  "tree Lower bound: Minimize the predicted intervention effect over compatible models.",
+  "fork Upper bound: Maximize the effect under the same constraints.",
+  "bounds Identified range: Keep the range supported by admissible causal structures."
+ ],
+ [
+  "merge",
+  "Estimating distance between differently arranged graphs",
+  "pair Input graphs: Compare relational structure even when node identities differ.",
+  "graph Encode structure: Learn features of each graph and their interactions.",
+  "axes Compare distributions: Use several kernels to measure feature discrepancies.",
+  "fit Predict distance: Estimate transport distance without a full optimization per pair."
+ ],
+ [
+  "compare",
+  "When approximate compression preserves prediction",
+  "tokens Candidate descriptions: Compare models by the length of their encoded data and model.",
+  "bounds Additive error: Allow a fixed extra cost above the best description length.",
+  "trend Multiplicative error: Allow an excess that scales with the best cost.",
+  "check Test guarantees: Determine when the error still permits reliable prediction."
+ ],
+ [
+  "flow",
+  "Checking confidence throughout a task",
+  "prefix Stop at a prefix: Observe only the actions completed so far.",
+  "bars Forecast success: Estimate the chance the full task will eventually succeed.",
+  "check Observe the result: Use the final outcome to score each earlier forecast.",
+  "trend Assess calibration: Compare confidence and success throughout the trajectory."
+ ],
+ [
+  "loop",
+  "Tracing how one unsupported claim affects later reasoning",
+  "tree Connect claims: Map dependencies between scientific concepts and statements.",
+  "focus Verify evidence: Identify a claim that lacks support or conflicts with evidence.",
+  "route Correct and replay: Replace the claim and rerun the affected reasoning.",
+  "check Measure the impact: Check which downstream errors disappear after correction."
+ ],
+ [
+  "flow",
+  "Auditing the path from a question to its evidence",
+  "target Interpret intent: Identify the relationships the user wants investigated.",
+  "groups Retrieve sources: Connect each part of the request to relevant material.",
+  "graph Link the evidence: Trace intermediate claims across documents and reasoning steps.",
+  "check Check structure: Verify that the final reasoning preserves the required links."
+ ],
+ [
+  "flow",
+  "Scoring an input against the shape of known classes",
+  "latent Embed the input: Locate the example in representation space.",
+  "groups Model classes: Represent each known class with several prototypes.",
+  "axes Adjust distances: Account for the direction and spread of each class.",
+  "bounds Score novelty: Use the adjusted distance gap to flag unfamiliar inputs."
+ ],
+ [
+  "flow",
+  "Looking for hidden disagreement between answers",
+  "fork Sample responses: Generate multiple answers to the same question.",
+  "cloud Extract states: Represent each answer as a distribution of internal states.",
+  "pair Measure transport: Estimate the cost of moving one distribution onto another.",
+  "bars Estimate risk: Summarize variation across responses as a hallucination signal."
+ ],
+ [
+  "flow",
+  "Checking what remains after an unlearning request",
+  "layers Updated model: Start with a model that has undergone unlearning.",
+  "focus Probe examples: Look for traces of prior training membership.",
+  "bounds Test the evidence: Assess whether the signal is statistically distinguishable.",
+  "check Interpret cautiously: A weak test alone cannot establish successful removal."
+ ],
+ [
+  "compare",
+  "Does a graph improve prediction on the same measurements?",
+  "latent Expression data: Standardize the input measurements and evaluation splits.",
+  "graph Graph model: Construct graphs and train a graph neural network.",
+  "bars Simpler baseline: Evaluate a simpler predictor under comparable conditions.",
+  "check Compare performance: Isolate the value of graph structure when samples are scarce."
+ ],
+ [
+  "compare",
+  "Testing both action and restraint",
+  "target Paired scenarios: Start with a task in an executable environment.",
+  "route Action expected: Provide the conditions needed to complete the request.",
+  "mask Abstention expected: Change an instruction, tool or state so the agent should pause.",
+  "check Evaluate the pair: Check that behavior changes in the appropriate direction."
+ ],
+ [
+  "flow",
+  "Testing how much a fairness conclusion depends on design",
+  "tokens Screening task: Define a résumé evaluation and the outcome of interest.",
+  "fork Vary the design: Construct alternative studies using plausible design choices.",
+  "bounds Estimate differences: Measure demographic disparities under each specification.",
+  "bars Compare conclusions: Check whether the direction and magnitude of bias persist."
+ ],
+ [
+  "flow",
+  "How a robot learns which object a person means",
+  "workbench Set the scene: Two objects are within reach. Either one could be the target.",
+  "pointing Wait for a cue: The person points while the robot stays still.",
+  "grasp Record the response: The operator guides the robot to pick up the indicated object.",
+  "retarget Test the policy: Point to the other object. Does the trained robot switch targets?"
+ ]
+];
+// Scientific miniatures. Coordinates describe schematic examples, not measured results.
+function miniature(type,stage=0){
+ const each=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),path=(d,w=1.6,dash='')=>'<path d="'+d+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>',
+ dot=(x,y,r=3.5,fill='currentColor')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>',
+ box=(x,y,w,h,fill='white',r=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>',
+ fade=(s,o=.3)=>'<g opacity="'+o+'">'+s+'</g>',
+ txt=(x,y,t,color='currentColor')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" stroke="none" font-size="10" font-family="Arial,sans-serif" fill="'+color+'">'+t+'</text>',
+ graph=[[13,27],[36,10],[40,48],[68,25],[91,11],[105,43],[72,51]],
+ points=(l,r=3.6)=>l.map(([x,y],k)=>dot(x,y,r,k%3?'currentColor':'white')).join(''),
+ wave=(height,f=1)=>'M'+Array.from({length:51},(_,i)=>[10+i*2,30+Math.sin(i*.16*f)*height]).join(' L')
+ let seed=31+stage,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ let s=''
+ switch(type){
+ case 'workbench':case 'pointing':case 'grasp':case 'retarget':{
+  const flip=type==='retarget',pick=type==='grasp',target=flip?34:86
+  s=fade(path('M8 49H112M14 50V55M106 50V55'),.65)+box(24,29,20,19,flip?'currentColor':'white',2)+dot(86,pick?28:39,9,stage&&!flip?'currentColor':'white')
+  if(type==='pointing'||flip){
+   s+='<g'+(flip?' transform="translate(120 0) scale(-1 1)"':'')+'>'+path('M16 8H40L48 4H61Q66 6 62 10H53L57 13Q60 17 55 19H43L35 15H16Z')+path('M67 11L83 26M76 25L83 26L82 19',1.7,'3 3')+'</g>'
+  }else{
+   const x=pick?target:60
+   s+=path('M'+x+' 3v10m-13 15v-9l7-6h12l7 6v9',2.8)
+   if(pick)s+=fade(path('M68 43V26M64 30L68 26L72 30'),.8)
+  }
+  break
+ }
+ case 'noise':case 'cloud':case 'motion':
+ s=each(type==='noise'?90:24,i=>{let x=16+rand()*84,y=10+rand()*40;return (type==='motion'?fade(path('M'+(x-10)+' '+(y+5)+'l10 -5'),.6):'')+fade(dot(x,y,type==='noise'?rand()+.35:rand()*1.8+.9),.32+rand()*.65)});break
+ case 'tokens':case 'blocks':case 'stripe':case 'mask':case 'prefix':{
+ let filled=type==='prefix'?[1,2,3]:type==='mask'?[2,4,5]:type==='blocks'?[2,4,6]:[6,6,6]
+ s=each(3,j=>each(6,i=>{let on=type==='stripe'?i%3===j:type==='mask'?(i+j)%3!==1:i<filled[j];let x=10+17*i,y=8+j*17;return on?fade(box(x,y,13,11,'currentColor',2),type==='blocks'&&i%2===0?.55:.9):fade(box(x,y,13,11,'white',2),.4)}));break}
+ case 'graph':case 'edge':case 'route':case 'ring':
+ s=fade(path('M13 27L36 10L68 25L91 11L105 43L72 51L40 48ZM36 10L40 48L68 25L72 51M68 25L105 43'),.55)
+ s+=type==='route'?path('M13 27L40 48L68 25L91 11',3):type==='ring'?path('M68 25L91 11L105 43L72 51Z',3):type==='edge'?path('M40 48L68 25',4):''
+ s+=points(graph,4);break
+ case 'bipartite':case 'match':
+ s=path(type==='match'?'M24 10L96 30M24 30L96 10M24 50H96':'M24 10L96 30L24 50L96 10L24 30L96 50',1.45,type==='match'?'4 3':'')
+ s+=each(3,j=>dot(24,10+20*j,5)+box(91,5+20*j,10,10,'white',2));break
+ case 'groups':case 'cluster':case 'pair':
+ s=each(type==='pair'?2:3,j=>{let x=type==='pair'?31+j*56:21+j*39,y=type==='pair'?30:j===1?20:37;return fade(dot(x,y,18,'none'),.5)+each(8,k=>dot(x+22*rand()-11,y+20*rand()-10,2,j===1?'white':'currentColor'))});break
+ case 'field':
+ s=each(3,j=>each(5,i=>'<g transform="translate('+(16+i*22)+' '+(11+j*19)+') rotate('+(-30+j*13+i*12)+')">'+path('M-7 0H7M3 -4L7 0L3 4')+'</g>'));break
+ case 'diverge':case 'converge':case 'paths':
+ s=each(5,i=>{let y=i*11+8;return fade(path(type==='diverge'?'M12 30Q55 30 108 '+y:type==='converge'?'M12 '+y+'Q56 30 108 30':'M12 30C42 '+(y-12)+' 70 '+(62-y)+' 108 '+y,1.9),.4+i*.14)})
+ s+=dot(type==='converge'?108:12,30,4);break
+ case 'fork':case 'merge':case 'tree':{
+ let p=path('M12 30H33V16H62M33 30V44H62M62 16V8H104M62 16V23H104M62 44V37H104M62 44V52H104')+points([[12,30],[62,16],[62,44],[104,8],[104,23],[104,37],[104,52]])
+ s=type==='merge'?'<g transform="translate(120 0) scale(-1 1)">'+p+'</g>':p;break}
+ case 'latent':case 'layers':
+ s=each(type==='layers'?3:1,j=>each(7,i=>fade(box(10+i*14,type==='layers'?8+j*16:18,11,type==='layers'?11:24,'currentColor',2),.14+rand()*.85)));break
+ case 'boost':case 'bars':case 'trend':{
+ let vals=type==='trend'?[9,19,14,26,21,33,42]:type==='boost'?[39,34,29,26,24,20,18]:[41,32,25,16,10,6,4]
+ s=each(7,i=>fade(box(11+i*14,51-vals[i],10,vals[i],'currentColor',1.5),type==='boost'?(.2+.13*i):(.95-i*.085)));break}
+ case 'wave':case 'smooth':s=each(3,i=>fade(path(wave(7+i*6,type==='wave'?2.7+i*.15:.8+i*.06)),.4+.27*i));break
+ case 'target':case 'focus':s=type==='target'?each(3,i=>dot(60,30,8+i*8,'none'))+dot(60,30,3)+path('M60 30L92 8M84 8H92V16'):each(5,i=>fade(dot(16+i*22,30,6),i===2?1:.22))+box(47,13,26,34,'none',6);break
+ case 'axes':s=path('M13 48H109M21 54V6M21 48L87 9M21 48L88 37')+points([[45,34],[61,24],[87,9],[88,37],[51,43]],3);break
+ case 'fit':s=path('M10 50L110 10')+each(12,i=>dot(15+i*8,47-i*3.3+12*(rand()-.5),2.3,'white'));break
+ case 'bounds':s=each(3,j=>{let x=11+14*j,y=11+19*j;return path('M'+x+' '+y+'h58m-58 -4v8m58 -8v8')+dot(x+26+j*3,y,4)});break
+ case 'path':s=path('M10 47C19 10 42 6 57 30S96 52 108 12',2.3)+points([[10,47],[31,15],[57,30],[83,45],[108,12]]);break
+ case 'check':s=each(3,i=>path('M14 '+(9+18*i)+'l4 4 8 -8',2.2)+fade(path('M35 '+(10+18*i)+'h'+(70-i*11),3),.65));break
+ default:throw Error('Unknown diagram glyph: '+type)
+ }
+ return '<svg viewBox="0 0 120 60" class="mini" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+s+'</svg>'
+}
+const connect='<svg viewBox="0 0 24 16" class="conn" aria-hidden="true"><path d="M1 8H22M16 2L22 8L16 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+function fullMap(p){
+ const [kind,heading,...stages]=paperMaps[p.id-1],dual=kind==='merge'||kind==='compare'
+ const tile=(i)=>{const entry=stages[i],space=entry.indexOf(' '),sep=entry.indexOf(': '),label=entry.slice(space+1,sep),description=entry.slice(sep+2)
+ return '<div class="node">'+miniature(entry.slice(0,space),i)+'<div><strong>'+label+'</strong><span>'+description+'</span></div></div>'}
+ const branch='<svg aria-hidden="true" class="branch" viewBox="0 0 30 200" preserveAspectRatio="none" fill="none" stroke="currentColor"><path d="M0 100H13V50H29M13 100V150H29" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>'
+ const middle=dual?branch+'<div class="lanes">'+tile(1)+tile(2)+'</div>'+branch:connect+tile(1)+connect+tile(2)+connect
+ let loop=kind==='loop'?'<div class="feedback"><svg aria-hidden="true" viewBox="0 0 600 28" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M599 0V20Q599 26 593 26H7Q1 26 1 20V1M-4 7L1 1L6 7" vector-effect="non-scaling-stroke"/></svg><span>↺ '+feedback[p.id]+'</span></div>':''
+ return '<figure class="explainer '+kind+'"><figcaption><span class="micro">Concept diagram · '+({flow:'Sequence',compare:'Comparison',merge:'Two contributions',loop:'Feedback loop'})[kind]+'</span><b>'+heading+'</b></figcaption><div class="diagram">'+tile(0)+middle+tile(3)+'</div>'+loop+'</figure>'
+}
+const feedback={5:'Sample another reasoning step',8:'Repeat edge and node updates before choosing a solution',9:'Use the predicted state for the next time step',20:'Begin the next round with updated clients',22:'Use the new observation to plan another chunk',28:'Use revised utility estimates on the next task',30:'Retest the environment after each repair',36:'Run the updated solver and editor again',37:'Send the revised states into the next round',42:'Use the revised memory when new graphs arrive',47:'Check for remaining information before another edit',57:'Reassess uncertainty after training',59:'Use the updated belief for the next observation',64:'Trace the remaining errors after replay'}
+
+function card(p){
+let i=topics.findIndex(t=>t[1].includes(p.id)),id=p.id
+return `<article id="paper-${id}" class="card" ${style(i)}><button class="save" aria-label="Bookmark paper ${id}" aria-pressed="${saved.includes(id)}" onclick="save(${id},this)">${bookmark(id)}</button><div class="preview"><div class="micro paper-meta"><span>${String(id).padStart(2,'0')} · ${topics[i][0]}</span>${awardTag(p)}</div><h3>${p.title}</h3><div class="org">${p.org}</div><p class="question">${p.q}</p>${fullMap(p)}</div><details ontoggle="changed(this,${id})"><summary><span class="more">${svg('M5 9L12 16L19 9',16)}</span></summary><div class="body"></div></details></article>`}
+function link(url,label){return '<a target="_blank" rel="noopener" href="'+url+'">'+label+'</a>'}
+function body(p){
+ const forum=p.review&&'https://openreview.net/forum?id='+p.review
+ const manuscript=p.arxiv&&'https://arxiv.org/abs/'+p.arxiv
+ const pdf=forum?forum.replace('/forum?','/pdf?'):manuscript.replace('/abs/','/pdf/')
+ const other=p.id===71?'The arXiv revision uses a different title and study count.':p.id===53?'The earlier arXiv title omits dynamic switching.':''
+ return `<div class="micro">Authors</div><p>${p.authors}</p>${p.alt?'<p>Conference title — '+p.alt+'</p>':''}<div class="actions">${link(pdf,'Read PDF')}${link(p.official,'NeurIPS')}${forum?link(forum,'OpenReview'):''}${manuscript?link(manuscript,forum?'arXiv preprint':'arXiv'):''}${p.evidence?link(p.evidence,'Affiliation source'):''}</div>${other?'<p class="edition">'+other+'</p>':''}<div class="micro abstract">Abstract · Loading</div><p class="summary" aria-live="polite">Retrieving the authors’ abstract…</p><div class="micro">Catalogue summary</div><p>${p.summary}</p>`
+}
+const cache=new Map()
+async function getAbstract(p){
+ const key='abstract:neurips2026:'+(p.review||p.arxiv)
+ try{const copy=JSON.parse(localStorage.getItem(key));if(copy&&copy.text&&copy.source)return copy}catch{}
+ const sources=[]
+ if(p.review){
+  sources.push(['OpenReview','https://api2.openreview.net/notes?id='+p.review,j=>j.notes.find(n=>n.id===p.review).content.abstract.value])
+  const params=new URLSearchParams({dataset:'ai-conferences/NeurIPS2026',config:'default',split:'train',where:'"paper_id"=\''+p.review+'\'',length:'1'})
+  sources.push(['NeurIPS 2026 metadata','https://datasets-server.huggingface.co/filter?'+params,j=>j.rows.find(r=>r.row.paper_id===p.review).row.abstract])
+ }
+ if(p.arxiv)sources.push(['arXiv via DataCite','https://api.datacite.org/dois/10.48550/arxiv.'+p.arxiv,j=>j.data.attributes.descriptions.find(x=>x.descriptionType==='Abstract').description])
+ const load=async([source,url,extract])=>{
+  const response=await fetch(url,{signal:AbortSignal.timeout(7500),referrerPolicy:'no-referrer'})
+  if(!response.ok)throw Error()
+  const text=extract(await response.json())
+  if(typeof text!=='string'||text.trim().length<70)throw Error()
+  return {source,text}
+ }
+ let result
+ try{ result=await load(sources.shift()) }
+ catch{ result=await Promise.any(sources.map(load)) }
+ try{localStorage.setItem(key,JSON.stringify(result))}catch{}
+ return result
+}
+let working=0
+const waiting=[]
+function nextLoad(){
+ while(working<4&&waiting.length){
+  let [box,p]=waiting.shift()
+  if(!box.isConnected)continue
+  working++
+  abstract(box,p).finally(()=>{working--;nextLoad()})
+ }
+}
+function queue(box,id){
+ box.querySelector('.abstract').textContent='Abstract · Loading'
+ box.querySelector('.summary').textContent='Retrieving the authors’ abstract…'
+ waiting.push([box,papers[id-1]])
+ nextLoad()
+}
+async function abstract(box,p){
+ const label=box.querySelector('.abstract'),summary=box.querySelector('.summary')
+ try{
+  if(!cache.has(p.id))cache.set(p.id,getAbstract(p))
+  const result=await cache.get(p.id)
+  label.textContent='Abstract · '+result.source
+  summary.textContent=result.text
+ }catch{
+  cache.delete(p.id)
+  label.textContent='Abstract'
+  const url=p.review?'https://openreview.net/forum?id='+p.review:'https://arxiv.org/abs/'+p.arxiv
+  summary.innerHTML='The abstract could not load here. '+link(url,'Read the original abstract')+' <button class="retry" onclick="queue(this.closest(\'.body\'),'+p.id+')">Retry</button>'
+ }
+}
+function changed(el,id){let box=el.querySelector('.body');if(el.open&&!box.innerHTML){box.innerHTML=body(papers[id-1]);queue(box,id)}let btn=$('.exp');if(btn)btn.textContent=$('details:not([open])')?'Expand all':'Collapse all'}
+function toggleAll(){let open=!!$('details:not([open])');document.querySelectorAll('details').forEach(el=>el.open=open)}
+function paint(){document.querySelectorAll('canvas').forEach(draw)}
+function render(){
+waiting.length=0;
+let hash=location.hash.slice(1),q=input.value.trim().toLowerCase(),i=Number(hash.split('-')[1])-1
+nav()
+if(!q&&hash==='awards'){
+ main.innerHTML=`${back}<div class="page" style="padding-top:0"><h1>Sydney awards</h1><p class="awards-intro">Two Best Papers and three runners-up at NeurIPS 2026 in Sydney. ${link(awardSource,'Official announcement')}</p><div class="reader">${collection(recipients)}</div></div>`
+}else if(q||hash==='papers'||hash==='saved'){
+let ps=q?papers.filter(p=>{let t=[p.award&&('Sydney awards '+p.award),p.title,p.alt,p.keys,p.org,p.authors,p.summary,p.q,topics.find(t=>t[1].includes(p.id))[0]].join(' ').toLowerCase();return q.split(/\s+/).every(w=>t.includes(w))}):hash==='saved'?papers.filter(p=>saved.includes(p.id)):papers
+main.innerHTML=`<div class="page"><h1>${q?'Search results':hash==='saved'?'Saved papers':'All papers'}</h1><div class="reader">${collection(ps)}</div></div>`
+}else main.innerHTML=topics[i]?topic(i):home()
+paint()
+}
+input.oninput=()=>{render();scrollTo(0,0)}
+document.onkeydown=e=>{if(e.key==='/'&&document.activeElement!==input){e.preventDefault();input.focus()}if(e.key==='Escape'&&document.activeElement===input){input.value='';input.blur();render()}}
+function reset(){input.value='';render();scrollTo(0,0)}
+window.onhashchange=reset;document.onclick=e=>{let a=e.target.closest('a');if(a&&a.hash&&(a.hash===location.hash||(a.hash==='#topics'&&!location.hash)))reset()};window.onresize=paint;render()
+</script></html>
